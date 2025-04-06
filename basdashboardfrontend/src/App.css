@@ -1,0 +1,13 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+.container{
+    display: flex;
+}
+.content {
+    flex-grow: 1; /* Allow the content area to take remaining space */
+    background-color: #f4f4f4;
+    height: 100vh;
+}
