@@ -1,0 +1,28 @@
+.header-container {
+    width: 100%;
+  }
+  
+  .header-panel {
+    height: 100px;
+    width: 100%;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .header-image {
+    max-height: 80px;
+    object-fit: contain;
+  }
+  
+  .header-divider {
+    height: 5px;
+    width: 100%;
+    background-color: black;
+    position: relative;
+    z-index: 1;
+  }
+  

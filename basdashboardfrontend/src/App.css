@@ -2,12 +2,25 @@ html, body {
     margin: 0;
     padding: 0;
     height: 100%;
+    font-family: Arial, sans-serif;
 }
-.container{
+
+.app-wrapper {
     display: flex;
-}
-.content {
-    flex-grow: 1; /* Allow the content area to take remaining space */
-    background-color: #f4f4f4;
+    flex-direction: column;
     height: 100vh;
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.content {
+    flex-grow: 1;
+    background-color: #f4f4f4;
+    padding: 20px;
+    overflow-y: auto;
 }
