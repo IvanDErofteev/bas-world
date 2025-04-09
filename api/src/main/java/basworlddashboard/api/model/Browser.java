@@ -1,11 +1,21 @@
 package basworlddashboard.api.model;
 
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Builder
+@Entity
+@Table(name = "browser")
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Browser {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long browser_id;
     private Long session_id;
     private String name;

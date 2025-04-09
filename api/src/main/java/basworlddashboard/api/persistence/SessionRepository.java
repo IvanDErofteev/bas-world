@@ -1,4 +1,8 @@
 package basworlddashboard.api.persistence;
 
-public interface SessionRepository {
+import basworlddashboard.api.model.Session;
+import basworlddashboard.api.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface SessionRepository extends JpaRepository<Session, Long> {
 }
