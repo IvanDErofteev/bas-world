@@ -1,0 +1,55 @@
+.panel {
+    display: flex;
+    flex-direction: column;
+    background-color: forestgreen;
+    width: 250px;
+    height: 100vh;
+    box-sizing: border-box;
+    border-right: 2px solid #006400;
+}
+
+ul {
+    list-style-type: none; /* Remove list bullets */
+}
+.links li{
+    padding-bottom: 10px;
+    border-bottom: 2px solid #006400;
+}
+li {
+    display: flex;
+    align-items: center;
+    margin: 40px 0;
+    justify-content: space-between;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+    font-size: 32px;
+    font-style: inherit;
+    position: relative; /* hover */
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: white;
+    transition: width 0.5s ease;
+}
+
+a:hover::after{
+    width: 100%;
+}
+.active{
+    font-weight: bold;
+}
+
+.icon{
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+}
