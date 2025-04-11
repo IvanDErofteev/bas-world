@@ -26,16 +26,16 @@ public class Generator {
 
     @PostConstruct
     private void generate(){
-        long numberBrowsers = 100;
-        long numberDevices = 100;
-        long numberEngines = 100;
-        long numberEvents = 100;
-        long numberGeolocations = 100;
-        long numberItems = 100;
-        long numberOSs = 100;
-        long numberPages = 100;
-        long numberSessions = 100;
-        long numberUsers = 100;
+        long numberBrowsers = 10;
+        long numberDevices = 10;
+        long numberEngines = 10;
+        long numberEvents = 10;
+        long numberGeolocations = 10;
+        long numberItems = 10;
+        long numberOSs = 10;
+        long numberPages = 10;
+        long numberSessions = 10;
+        long numberUsers = 10;
 
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new JavaTimeModule());
