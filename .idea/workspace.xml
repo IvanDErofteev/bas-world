@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="b370a723-87c5-418e-8938-4070c8e3ebd3" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/controller/GeneratorController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/model/EventDataWrapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/EventGeneratorApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/BrowserGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/DeviceGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/EngineGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/EventGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/GeneratorService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/GeolocationGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/ItemGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/OperatingSystemGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/PageGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/SessionGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/StringGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/UserGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Browser.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Device.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Engine.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Event.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Geolocation.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Item.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/OperatingSystem.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Page.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Session.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/api/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/api/settings.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/model/Browser.java" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/model/Browser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eventGenerator/Events.json" beforeDir="false" afterPath="$PROJECT_DIR$/eventGenerator/Events.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/eventGenerator/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/eventGenerator/build.gradle" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 3
+}]]></component>
+  <component name="ProjectId" id="2vZuGsxdQMYX0gG7e2DY8ViaQwX" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "develop",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-125ca727e0f0-intellij.indexing.shared.core-IU-243.23654.189" />
+        <option value="bundled-js-predefined-d6986cc7102b-822845ee3bb5-JavaScript-IU-243.23654.189" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b370a723-87c5-418e-8938-4070c8e3ebd3" name="Changes" comment="" />
+      <created>1744364824655</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1744364824655</updated>
+      <workItem from="1744364825984" duration="764000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

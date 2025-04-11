@@ -13,7 +13,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 public class Browser {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long browser_id;
@@ -27,3 +26,4 @@ public class Browser {
     private Boolean javascript_enabled;
     private Boolean do_not_track_enabled;
 }
+

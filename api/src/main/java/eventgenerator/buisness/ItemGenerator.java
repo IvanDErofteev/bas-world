@@ -1,0 +1,32 @@
+package eventgenerator.buisness;
+
+import eventgenerator.domain.Item;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ItemGenerator {
+
+    public List<Item> generateItem(long numberItems, long numberEvents){
+        List<Item> items = new ArrayList<>();
+        for(int i = 0; i < numberItems; i++){
+            Item item = Item.builder()
+                    .item_id((long) i+1)
+                    .event_id((long)(Math.random() * numberEvents + 1))
+                    .name(StringGenerator.generateString((int)(Math.random() * 55+6)))
+                    .brand(StringGenerator.generateString((int)(Math.random() * 55+6)))
+                    .affiliation(StringGenerator.generateString((int)(Math.random() * 55+6)))
+                    .category(StringGenerator.generateString((int)(Math.random() * 55+6)))
+                    .category2(StringGenerator.generateString((int)(Math.random() * 55+6)))
+                    .variant(StringGenerator.generateString((int)(Math.random() * 55+6)))
+                    .list_id(""+((long)(Math.random() * 20+1)))
+                    .list_name(StringGenerator.generateString((int)(Math.random() * 15+6)))
+                    .index((long)(Math.random()*20+1))
+                    .price((double)Math.round((Math.random() * 605 +251)*100)/100)
+                    .quantity((long)(Math.random()*15+1))
+                    .build();
+            items.add(item);
+        }
+        return items;
+    }
+}

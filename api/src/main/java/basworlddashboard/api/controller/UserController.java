@@ -1,17 +1,19 @@
 package basworlddashboard.api.controller;
-
 import basworlddashboard.api.business.UserService;
 import basworlddashboard.api.model.User;
 import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
+import eventgenerator.buisness.GeneratorService;
 import java.util.List;
 
 @RestController
 @AllArgsConstructor
+@NoArgsConstructor
 @RequestMapping("/api/users")
 public class UserController {
     UserService userService;
+    GeneratorService generator = new GeneratorService();
 
     @GetMapping
     public List<User> getAllUsers() {
