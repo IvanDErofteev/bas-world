@@ -5,41 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b370a723-87c5-418e-8938-4070c8e3ebd3" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/controller/GeneratorController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/model/EventDataWrapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/EventGeneratorApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/BrowserGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/DeviceGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/EngineGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/EventGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/GeneratorService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/GeolocationGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/ItemGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/OperatingSystemGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/PageGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/SessionGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/StringGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/buisness/UserGenerator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Browser.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Device.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Engine.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Event.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Geolocation.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Item.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/OperatingSystem.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Page.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/Session.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api/src/main/java/eventgenerator/domain/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/api/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/api/settings.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/controller/UserController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/model/Browser.java" beforeDir="false" afterPath="$PROJECT_DIR$/api/src/main/java/basworlddashboard/api/model/Browser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eventGenerator/Events.json" beforeDir="false" afterPath="$PROJECT_DIR$/eventGenerator/Events.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/eventGenerator/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/eventGenerator/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -47,11 +14,16 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 3
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
   <component name="ProjectId" id="2vZuGsxdQMYX0gG7e2DY8ViaQwX" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -64,6 +36,7 @@
     "git-widget-placeholder": "develop",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "F:/Projects/api",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
