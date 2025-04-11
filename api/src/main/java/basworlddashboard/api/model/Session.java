@@ -1,0 +1,32 @@
+package basworlddashboard.api.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "sessions")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Session {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long session_id;
+
+    private Long user_id;
+    private String referer;
+    private String utm_source;
+    private String utm_medium;
+    private String utm_campaign;
+    private String utm_term;
+    private String utm_content;
+    private String google_click_id;
+    private String bing_click_id;
+    private String facebook_click_id;
+    private String linkedin_click_id;
+}
