@@ -39,7 +39,8 @@ const UserStatisticsPage = () => {
 
     return (
         <div>
-            <div id="map" style={{ height: '700px' }}></div>
+            <h2>Heatmap of User Locations</h2>
+            <div id="map" style={{ height: '650px' }}></div>
         </div>
     );
 };
