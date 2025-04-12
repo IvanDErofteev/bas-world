@@ -5,6 +5,7 @@ import Header from "./components/Header/Header.jsx";
 import ViewsPage from "./pages/ViewsPage.jsx";
 import './App.css';
 import UserStatisticsPage from "./pages/UserStatisticsPage.jsx";
+import RealTimeEventsPage from "./pages/RealTimeEventsPage.jsx";
 
 function App() {
     return (
@@ -18,7 +19,7 @@ function App() {
                             <Route path="/" element={<h2>Home</h2>} />
                             <Route path="/Views" element={<ViewsPage />} /> {/* ← Aquí se reemplaza */}
                             <Route path="/UserStatistics" element={<UserStatisticsPage />} />
-                            <Route path="/RealTimeEvents" element={<h2>Real-Time Events</h2>} />
+                            <Route path="/RealTimeEvents" element={<RealTimeEventsPage/>} />
                         </Routes>
                     </div>
                 </div>
