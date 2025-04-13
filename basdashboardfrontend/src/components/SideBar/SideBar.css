@@ -6,6 +6,7 @@
     height: 100vh;
     box-sizing: border-box;
     border-right: 2px solid #006400;
+    flex-shrink: 0; 
 }
 
 ul {
@@ -18,16 +19,19 @@ ul {
 li {
     display: flex;
     align-items: center;
-    margin: 40px 0;
     justify-content: space-between;
+    margin: 40px 0;
 }
+
 
 a {
     color: white;
     text-decoration: none;
-    font-size: 32px;
+    font-size: 28px;
     font-style: inherit;
-    position: relative; /* hover */
+    position: relative;
+    flex: 1; 
+    text-align: center; 
 }
 
 a::after {
