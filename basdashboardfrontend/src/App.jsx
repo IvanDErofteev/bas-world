@@ -6,6 +6,7 @@ import ViewsPage from "./pages/ViewsPage.jsx";
 import './App.css';
 import UserStatisticsPage from "./pages/UserStatisticsPage.jsx";
 import RealTimeEventsPage from "./pages/RealTimeEventsPage.jsx";
+import HomePage from "./pages/HomePage.jsx";
 
 function App() {
     return (
@@ -16,7 +17,7 @@ function App() {
                     <SideBar />
                     <div className="content">
                         <Routes>
-                            <Route path="/" element={<h2>Home</h2>} />
+                            <Route path="/" element={<HomePage/>} />
                             <Route path="/Views" element={<ViewsPage />} /> {/* ← Aquí se reemplaza */}
                             <Route path="/UserStatistics" element={<UserStatisticsPage />} />
                             <Route path="/RealTimeEvents" element={<RealTimeEventsPage/>} />
