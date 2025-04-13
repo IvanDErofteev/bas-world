@@ -1,11 +1,14 @@
 package basworlddashboard.api.business.deserializer;
 
 import basworlddashboard.api.model.*;
+import basworlddashboard.api.persistence.entity.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+@Component
 @Getter
 @AllArgsConstructor
 public class EventData {

@@ -15,9 +15,8 @@ import lombok.NoArgsConstructor;
 public class OperatingSystem {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long os_id;
-    private Long session_id;
     private String name;
     private String version;
 }

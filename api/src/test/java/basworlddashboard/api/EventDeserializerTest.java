@@ -5,22 +5,25 @@ import basworlddashboard.api.business.deserializer.EventDeserializer;
 import basworlddashboard.api.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest
 class EventDeserializerTest {
 
     //Don't ask why browsers and devices are separate instead of just deserialize all,
     //I got bored after making the first 3 and was like "yeah I'll just do the deserializeall now" sry :)
-
+    @Autowired
     private EventDeserializer deserializer;
 
-    @BeforeEach
-    void setUp() {
-        deserializer = new EventDeserializer();
-    }
+//    @BeforeEach
+//    void setUp() {
+//        deserializer = new EventDeserializer();
+//    }
 
     @Test
     void testDeserializeBrowsers() {
@@ -36,6 +39,18 @@ class EventDeserializerTest {
         assertEquals(1, firstBrowser.getSession_id());
         assertNotNull(firstBrowser.getName());
         assertNotNull(firstBrowser.getVersion());
+    }
+    @Test
+    void testDeserializeItems() {
+        List<Item> items = deserializer.deserializeItems();
+
+        // Verify that browsers were loaded
+        assertNotNull(items);
+        assertFalse(items.isEmpty());
+
+        // Test the first browser's properties
+        Item firstItem = items.get(0);
+        assertEquals(1, firstItem.getItem_id());
     }
 
     @Test

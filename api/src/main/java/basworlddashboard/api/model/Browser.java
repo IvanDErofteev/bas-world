@@ -6,17 +6,14 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity
-@Table(name = "browser")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class Browser {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long browser_id;
-    private Long session_id;
     private String name;
     private String version;
     private Long viewport_width;

@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@tanstack/react-table": "^8.21.2",
+    "axios": "^1.8.4",
     "i": "^0.3.7",
     "leaflet": "^1.9.4",
     "leaflet.heat": "^0.2.0",

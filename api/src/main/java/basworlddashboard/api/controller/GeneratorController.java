@@ -1,21 +1,27 @@
 package basworlddashboard.api.controller;
 
-import eventgenerator.buisness.GeneratorService;
+import basworlddashboard.api.business.deserializer.EventDeserializer;
+import basworlddashboard.api.eventgenerator.buisness.GeneratorService;
 import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @AllArgsConstructor
-@NoArgsConstructor
 @RequestMapping("/api/generator")
 public class GeneratorController {
-    private GeneratorService generatorService = new GeneratorService();
+    GeneratorService generatorService;
+    EventDeserializer deserializer;
 
-    @PostMapping("")
+    @GetMapping
+    public void getEvents() {
+
+    }
+
+    @PostMapping
     public void generateEvents() {
-        generatorService.generate();
+        deserializer.saveJsonToDatabase();
     }
 }

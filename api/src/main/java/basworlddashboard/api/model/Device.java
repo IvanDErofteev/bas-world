@@ -15,9 +15,8 @@ import lombok.NoArgsConstructor;
 public class Device {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long device_id;
-    private Long session_id;
     private String type;
     private String vendor;
     private String model;
