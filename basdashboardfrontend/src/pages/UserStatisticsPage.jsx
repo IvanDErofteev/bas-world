@@ -55,7 +55,7 @@ const UserStatisticsPage = () => {
         if (heatData.length > 0) {
             L.heatLayer(heatData, {
                 radius: 25,     // tighter spots
-                blur: 10,        // less blur = sharper dots
+                blur: 15,        // less blur = sharper dots
                 maxZoom: 10,    // good for medium-zoom maps
                 gradient: {
                     0.2: 'blue',
@@ -80,3 +80,4 @@ const UserStatisticsPage = () => {
 };
 
 export default UserStatisticsPage;
+

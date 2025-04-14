@@ -41,29 +41,30 @@
   border-color: #4CAF50;
   box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
 }
-
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px; 
+  margin-top: 20px;
 }
 
 .card {
-  background-color: #d9d9d9;
   border-radius: 15px;
-  height: 200px;
+  height: 300px; 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   color: #555;
   font-size: 18px;
   font-weight: bold;
-  padding: 10px;
+  padding: 16px; 
   box-sizing: border-box;
+  background-color: white; 
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
 }
 
 .card.large {
-  height: 250px;
+  height: 300px; 
 }
 
 .chart-card {
@@ -74,8 +75,8 @@
 
 .chart-label {
   text-align: center;
-  margin-top: 4px;
-  font-size: 14px;
+  margin-top: 8px;
+  font-size: 15px;
   font-weight: 500;
   color: #333;
 }
