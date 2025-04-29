@@ -11,43 +11,42 @@ import java.util.Optional;
 
 @Service
 @AllArgsConstructor
-public class GeolocationServiceImpl implements GeolocationService {
+public class GeolocationServiceImpl {
     GeolocationRepository geolocationRepository;
-
-    @Override
-    public List<Geolocation> getAllGeolocations() {
-        return geolocationRepository.findAll();
-    }
-
-    @Override
-    public Optional<Geolocation> getGeolocationById(Long id) {
-        return geolocationRepository.findById(id);
-    }
-
-    @Override
-    public Geolocation createGeolocation(Geolocation geolocation) {
-        return geolocationRepository.save(geolocation);
-    }
-
-    @Override
-    public Geolocation updateGeolocation(Geolocation updatedGeolocation) {
-        return geolocationRepository.findById(updatedGeolocation.getGeolocation_id())
-                .map(geolocation -> {
-                    geolocation.setSession_id(updatedGeolocation.getSession_id());
-                    geolocation.setLatitude(updatedGeolocation.getLatitude());
-                    geolocation.setLongitude(updatedGeolocation.getLongitude());
-                    geolocation.setCountry(updatedGeolocation.getCountry());
-                    geolocation.setRegion(updatedGeolocation.getRegion());
-                    geolocation.setCity(updatedGeolocation.getCity());
-                    return geolocationRepository.save(geolocation);
-                })
-                .orElseThrow(() ->
-                        new RuntimeException("Geolocation not found with id: " + updatedGeolocation.getGeolocation_id()));
-    }
-
-
-    @Override
-    public void deleteGeolocation(Long id) {
-        geolocationRepository.deleteById(id);
-    }
+//
+//    @Override
+//    public List<Geolocation> getAllGeolocations() {
+//        return geolocationRepository.findAll();
+//    }
+//
+//    @Override
+//    public Optional<Geolocation> getGeolocationById(Long id) {
+//        return geolocationRepository.findById(id);
+//    }
+//
+//    @Override
+//    public Geolocation createGeolocation(Geolocation geolocation) {
+//        return geolocationRepository.save(geolocation);
+//    }
+//
+//    @Override
+//    public Geolocation updateGeolocation(Geolocation updatedGeolocation) {
+//        return geolocationRepository.findById(updatedGeolocation.getGeolocation_id())
+//                .map(geolocation -> {
+//                    geolocation.setLatitude(updatedGeolocation.getLatitude());
+//                    geolocation.setLongitude(updatedGeolocation.getLongitude());
+//                    geolocation.setCountry(updatedGeolocation.getCountry());
+//                    geolocation.setRegion(updatedGeolocation.getRegion());
+//                    geolocation.setCity(updatedGeolocation.getCity());
+//                    return geolocationRepository.save(geolocation);
+//                })
+//                .orElseThrow(() ->
+//                        new RuntimeException("Geolocation not found with id: " + updatedGeolocation.getGeolocation_id()));
+//    }
+//
+//
+//    @Override
+//    public void deleteGeolocation(Long id) {
+//        geolocationRepository.deleteById(id);
+//    }
 }

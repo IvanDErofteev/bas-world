@@ -15,9 +15,8 @@ import lombok.NoArgsConstructor;
 public class Geolocation {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long geolocation_id;
-    private Long session_id;
     private String latitude;
     private String longitude;
     private String country;

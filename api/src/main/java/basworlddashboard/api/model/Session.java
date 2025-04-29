@@ -15,10 +15,14 @@ import lombok.NoArgsConstructor;
 public class Session {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long session_id;
-
+    private Long browser_id;
     private Long user_id;
+    private Long device_id;
+    private Long engine_id;
+    private Long geolocation_id;
+    private Long os_id;
     private String referer;
     private String utm_source;
     private String utm_medium;
