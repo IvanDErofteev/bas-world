@@ -8,6 +8,7 @@ import UserStatisticsPage from "./pages/UserStatisticsPage.jsx";
 import UserStatisticsFullPage from "./pages/UserStatisticsFullPage.jsx";
 import RealTimeEventsPage from "./pages/RealTimeEventsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
+import GenerateEventsPage from "./pages/GenerateEventsPage.jsx";
 
 function App() {
     return (
@@ -23,6 +24,7 @@ function App() {
                             <Route path="/UserStatisticsFull" element={<UserStatisticsFullPage />} />
                             <Route path="/UserStatistics" element={<UserStatisticsPage />} />
                             <Route path="/RealTimeEvents" element={<RealTimeEventsPage/>} />
+                            <Route path="/EventGenerator" element={<GenerateEventsPage/>}/>
                         </Routes>
                     </div>
                 </div>
