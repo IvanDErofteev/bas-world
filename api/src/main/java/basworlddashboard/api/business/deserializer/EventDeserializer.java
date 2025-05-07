@@ -343,8 +343,8 @@ public class EventDeserializer {
                 .toList();
     }
 
-    public void saveJsonToDatabase() {
-        generatorService.generate();
+    public void saveJsonToDatabase(long EventNumbers) {
+        generatorService.generate(EventNumbers);
         loadJson();
         dtos = deserializeAll();
         List<BrowserEntity> browserEntities = convertBrowserEntities();

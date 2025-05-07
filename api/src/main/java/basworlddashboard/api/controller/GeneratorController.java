@@ -21,7 +21,7 @@ public class GeneratorController {
     }
 
     @PostMapping
-    public void generateEvents() {
-        deserializer.saveJsonToDatabase();
+    public void generateEvents(long n) {
+        deserializer.saveJsonToDatabase(n);
     }
 }

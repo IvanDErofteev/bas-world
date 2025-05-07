@@ -26,8 +26,8 @@ public class GeneratorService {
     UserGenerator userGenerator;
 
 
-    public void generate(){
-        long n = 20;
+    public void generate(long n){
+
 
         long numberBrowsers = n;
         long numberDevices = n;
