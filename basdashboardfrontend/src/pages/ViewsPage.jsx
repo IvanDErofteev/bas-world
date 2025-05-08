@@ -1,251 +1,213 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './ViewsPage.css';
 import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  Cell
+    LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+    BarChart, Bar, Cell
 } from 'recharts';
 import HeatMap from 'react-heatmap-grid';
+import { getAllEvents } from '../apis/EventAPI';
 
-// Weekly click data for line charts
-const mockData = {
-  January: {
-    tractor: [30, 45, 40, 70],
-    truck: [100, 60, 80, 110],
-    machinery: [10, 20, 15, 25],
-  },
-  February: {
-    tractor: [50, 60, 55, 65],
-    truck: [90, 85, 70, 95],
-    machinery: [20, 22, 28, 30],
-  },
-  March: {
-    tractor: [35, 50, 42, 75],
-    truck: [120, 80, 45, 140],
-    machinery: [25, 28, 30, 50],
-  },
-  April: {
-    tractor: [40, 45, 35, 60],
-    truck: [110, 70, 60, 100],
-    machinery: [30, 35, 38, 55],
-  }
-};
-
-const topViewedMonthlyData = {
-  January: [
-    { name: "Knegt 404G2", views: 310000 },
-    { name: "Hitachi ZW310", views: 290000 },
-    { name: "Toyota Hilux", views: 280000 },
-    { name: "Renault C 520", views: 260000 },
-    { name: "Reisch RHKS 120", views: 250000 }
-  ],
-  February: [
-    { name: "Knegt 404G2", views: 330000 },
-    { name: "Toyota Hilux", views: 300000 },
-    { name: "Hitachi ZW310", views: 285000 },
-    { name: "Reisch RHKS 120", views: 270000 },
-    { name: "Renault C 520", views: 260000 }
-  ],
-  March: [
-    { name: "Knegt 404G2", views: 401286 },
-    { name: "Hitachi ZW310", views: 369282 },
-    { name: "Toyota Hilux", views: 340278 },
-    { name: "Reisch RHKS 120", views: 340176 },
-    { name: "Renault C 520", views: 340060 }
-  ],
-  April: [
-    { name: "Renault C 520", views: 420000 },
-    { name: "Reisch RHKS 120", views: 410000 },
-    { name: "Toyota Hilux", views: 405000 },
-    { name: "Knegt 404G2", views: 395000 },
-    { name: "Hitachi ZW310", views: 390000 }
-  ]
-};
-
-const barColors = [
-  '#8884d8', '#82ca9d', '#ffc658', '#ff7f50', '#a2d2ff',
-  '#f4a261', '#e76f51', '#2a9d8f', '#b5838d', '#8ecae6'
+const months = [
+    'January', 'February', 'March', 'April',
+    'May', 'June', 'July', 'August',
+    'September', 'October', 'November', 'December'
 ];
 
-// Heatmap labels and data
-const xLabels = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const yLabels = ["0-3", "3-6", "6-9", "9-12", "12-15", "15-18", "18-21", "21-24"];
-const heatmapData = [
-  [1300, 1200, 1100, 1050, 1320, 600, 200],
-  [1500, 1300, 1600, 1100, 1700, 500, 100],
-  [1600, 1400, 1500, 1700, 1900, 600, 200],
-  [2400, 2200, 1700, 2400, 2700, 400, 300],
-  [2100, 1900, 2000, 2300, 2500, 600, 200],
-  [2000, 1700, 1300, 1800, 1700, 500, 300],
-  [1800, 1500, 1200, 1400, 1200, 300, 600],
-  [1500, 1300, 900, 1200, 800, 200, 900]
-];
+const barColors = ['#8884d8', '#82ca9d', '#ffc658', '#ff7f50', '#a2d2ff'];
 
-const ViewsHeatmap = () => {
-  const min = Math.min(...heatmapData.flat());
-  const max = Math.max(...heatmapData.flat());
-
-  const getColor = (value) => {
-    const percent = (value - min) / (max - min);
-    if (percent > 0.8) return '#00796b';   // dark green
-    if (percent > 0.6) return '#26a69a';   // teal
-    if (percent > 0.4) return '#4db6ac';   // medium green
-    if (percent > 0.2) return '#80cbc4';   // mint
-    return '#e0f2f1';                      // very light mint
-  };
-
-  return (
-    <div className="card chart-card heatmap-card equal-height">
-      <h4 className="chart-label">Views Per Hour (CET)</h4>
-      <div className="heatmap-fixed-wrapper">
-        <HeatMap
-          xLabels={xLabels}
-          yLabels={yLabels}
-          data={heatmapData}
-          squares
-          height={50}
-          xLabelsLocation="top"
-          xLabelWidth={70}
-          yLabelWidth={75}
-          xLabelsStyle={{
-            fontSize: '12px',
-            whiteSpace: 'normal',
-            textAlign: 'center',
-            wordWrap: 'break-word',
-            lineHeight: '1.1'
-          }}
-          yLabelsStyle={{
-            fontSize: '13px',
-            textAlign: 'right',
-            fontWeight: 'bold',
-            lineHeight: '50px',
-            paddingRight: '10px'
-          }}
-          cellStyle={(background, value) => {
-            const percent = (value - min) / (max - min);
-            return {
-              background: getColor(value),
-              color: percent > 0.6 ? '#fff' : '#000',
-              fontSize: '13px',
-              fontWeight: '600',
-              border: '1px solid #ccc',
-              textAlign: 'center',
-              padding: '4px',
-              transition: '0.2s ease',
-              cursor: 'pointer'
-            };
-          }}
-          cellRender={value => value}
-        />
-      </div>
-    </div>
-  );
-};
-
-
-
+const xLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const yLabels = ['0-3', '3-6', '6-9', '9-12', '12-15', '15-18', '18-21', '21-24'];
 
 const ViewsPage = () => {
-  const [selectedMonth, setSelectedMonth] = useState('March');
-  const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+    const [selectedMonth, setSelectedMonth] = useState('March');
+    const [clickData, setClickData] = useState({});
+    const [topViews, setTopViews] = useState([]);
+    const [heatmap, setHeatmap] = useState([]);
 
-  const formatData = (category) =>
-    weeks.map((week, i) => ({
-      week,
-      clicks: mockData[selectedMonth][category][i],
-    }));
+    // Helper to get ISO week number
+    const getWeekNumber = (date) => {
+        const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+        d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        return weekNo;
+    };
 
-  return (
-    <div className="views-page">
-      <div className="header-row">
-        <h2>Category Click Stats</h2>
-        <select
-          className="month-select"
-          value={selectedMonth}
-          onChange={(e) => setSelectedMonth(e.target.value)}
-        >
-          <option>January</option>
-          <option>February</option>
-          <option>March</option>
-          <option>April</option>
-        </select>
-      </div>
+    useEffect(() => {
+        const fetchData = () => {
+            getAllEvents()
+                .then(response => {
+                    const events = response.data;
 
-      <div className="grid-container">
-        <div className="card chart-card">
-          <ResponsiveContainer width="100%" height="85%">
-            <LineChart data={formatData('tractor')} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="week" />
-              <YAxis domain={[0, 100]} />
-              <Tooltip />
-              <Line type="monotone" dataKey="clicks" stroke="#8884d8" strokeWidth={2} />
-            </LineChart>
-          </ResponsiveContainer>
-          <div className="chart-label">Tractor Clicks - {selectedMonth}</div>
-        </div>
+                    const selectedMonthIndex = months.indexOf(selectedMonth);
 
-        <div className="card chart-card">
-          <ResponsiveContainer width="100%" height="85%">
-            <LineChart data={formatData('truck')} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="week" />
-              <YAxis domain={[0, 150]} />
-              <Tooltip />
-              <Line type="monotone" dataKey="clicks" stroke="#4CAF50" strokeWidth={2} />
-            </LineChart>
-          </ResponsiveContainer>
-          <div className="chart-label">Truck Clicks - {selectedMonth}</div>
-        </div>
+                    // === FILTERED for the line charts ===
+                    const filteredEvents = events.filter(event => {
+                        const date = new Date(event.timestamp);
+                        return date.getMonth() === selectedMonthIndex;
+                    });
 
-        <div className="card chart-card">
-          <ResponsiveContainer width="100%" height="85%">
-            <LineChart data={formatData('machinery')} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="week" />
-              <YAxis domain={[0, 60]} />
-              <Tooltip />
-              <Line type="monotone" dataKey="clicks" stroke="#FF6F61" strokeWidth={2} />
-            </LineChart>
-          </ResponsiveContainer>
-          <div className="chart-label">Machinery Clicks - {selectedMonth}</div>
-        </div>
+                    const formattedClickData = filteredEvents.reduce((acc, event) => {
+                        if (event.timestamp && Array.isArray(event.items)) {
+                            const date = new Date(event.timestamp);
+                            const week = getWeekNumber(date);
 
-        <div className="card chart-card equal-height">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              layout="vertical"
-              data={topViewedMonthlyData[selectedMonth]}
-              margin={{ top: 20, right: 30, left: 50, bottom: 20 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis type="number" />
-              <YAxis dataKey="name" type="category" />
-              <Tooltip />
-              <Bar dataKey="views">
-                {topViewedMonthlyData[selectedMonth].map((entry, index) => (
-                  <Cell
-                    key={`cell-${index}`}
-                    fill={barColors[index % barColors.length]}
-                  />
+                            event.items.forEach(item => {
+                                const eventType = item.name?.toLowerCase();
+                                if (!eventType) return;
+
+                                if (!acc[eventType]) acc[eventType] = [];
+                                const weekIndex = week - 1;
+                                acc[eventType][weekIndex] = (acc[eventType][weekIndex] || 0) + 1;
+                            });
+                        }
+                        return acc;
+                    }, {});
+
+                    // === ALL-TIME for Top Views ===
+                    const viewCounts = {};
+                    events.forEach(event => {
+                        const key = event.event_name;
+                        viewCounts[key] = (viewCounts[key] || 0) + 1;
+                    });
+                    const formattedTopViews = Object.entries(viewCounts).map(([name, views]) => ({ name, views }));
+
+                    // === ALL-TIME for Heatmap ===
+                    const heatMatrix = Array.from({ length: yLabels.length }, () =>
+                        Array.from({ length: xLabels.length }, () => 0)
+                    );
+
+                    events.forEach(event => {
+                        const date = new Date(event.timestamp);
+                        const day = date.getDay(); // Sunday=0
+                        const hour = date.getHours();
+
+                        const col = (day + 6) % 7; // Make Monday=0
+                        const row = Math.floor(hour / 3); // 3-hour blocks
+
+                        heatMatrix[row][col]++;
+                    });
+
+                    setClickData(formattedClickData);
+                    setTopViews(formattedTopViews.sort((a, b) => b.views - a.views).slice(0, 10)); // Top 10
+                    setHeatmap(heatMatrix);
+                })
+                .catch(error => {
+                    console.error('Error fetching event data:', error);
+                });
+        };
+
+        fetchData();
+    }, [selectedMonth]);
+
+
+    const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+
+    const formatChartData = (type) =>
+        weeks.map((week, i) => ({
+            week,
+            clicks: clickData[type]?.[i] || 0
+        }));
+
+    const getColor = (val, min, max) => {
+        const percent = (val - min) / (max - min);
+        if (percent > 0.8) return '#00796b';
+        if (percent > 0.6) return '#26a69a';
+        if (percent > 0.4) return '#4db6ac';
+        if (percent > 0.2) return '#80cbc4';
+        return '#e0f2f1';
+    };
+
+    const flatHeatmap = heatmap.flat();
+    const min = Math.min(...flatHeatmap);
+    const max = Math.max(...flatHeatmap);
+
+    return (
+        <div className="views-page">
+            <div className="header-row">
+                <h2>Analytics Overview</h2>
+                <select
+                    className="month-select"
+                    value={selectedMonth}
+                    onChange={e => setSelectedMonth(e.target.value)}
+                >
+                    {months.map(month => (
+                        <option key={month}>{month}</option>
+                    ))}
+                </select>
+            </div>
+
+            <div className="grid-container">
+                {['tractor', 'truck', 'machinery'].map((type, idx) => (
+                    <div key={type} className="card chart-card">
+                        <ResponsiveContainer width="100%" height="85%">
+                            <LineChart data={formatChartData(type)}>
+                                <CartesianGrid strokeDasharray="3 3" />
+                                <XAxis dataKey="week" />
+                                <YAxis />
+                                <Tooltip />
+                                <Line
+                                    type="monotone"
+                                    dataKey="clicks"
+                                    stroke={barColors[idx]}
+                                    strokeWidth={2}
+                                />
+                            </LineChart>
+                        </ResponsiveContainer>
+                        <div className="chart-label">
+                            {type.charAt(0).toUpperCase() + type.slice(1)} Clicks
+                        </div>
+                    </div>
                 ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-          <div className="chart-label">Top-viewed Brand-Models - {selectedMonth}</div>
-        </div>
 
-        <ViewsHeatmap />
-      </div>
-    </div>
-  );
+                <div className="card chart-card equal-height">
+                    <ResponsiveContainer width="100%" height="100%">
+                        <BarChart layout="vertical" data={topViews}>
+                            <XAxis type="number" />
+                            <YAxis type="category" dataKey="name" />
+                            <Tooltip />
+                            <Bar dataKey="views">
+                                {topViews.map((entry, index) => (
+                                    <Cell
+                                        key={entry.name}
+                                        fill={barColors[index % barColors.length]}
+                                    />
+                                ))}
+                            </Bar>
+                        </BarChart>
+                    </ResponsiveContainer>
+                    <div className="chart-label">
+                        Top Viewed Models
+                    </div>
+                </div>
+
+                {heatmap.length > 0 && heatmap[0].length > 0 && (
+                    <div className="card chart-card heatmap-card equal-height">
+                        <h4 className="chart-label">Views Per Hour (CET)</h4>
+                        <div className="heatmap-fixed-wrapper">
+                            <HeatMap
+                                yLabels={yLabels}
+                                xLabels={xLabels}
+                                squares
+                                yLabelWidth={50}
+                                data={heatmap}
+                                height={50}
+                                cellStyle={(bg, val) => ({
+                                    background: getColor(val, min, max),
+                                    color: val > max * 0.6 ? '#fff' : '#000',
+                                    fontWeight: 'bold',
+                                    fontSize: '13px',
+                                    border: '1px solid #ccc',
+                                    textAlign: 'center',
+                                })}
+                                cellRender={val => val}
+                            />
+                        </div>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
 };
 
 export default ViewsPage;

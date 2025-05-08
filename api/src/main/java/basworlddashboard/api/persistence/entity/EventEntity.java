@@ -31,7 +31,7 @@ public class EventEntity {
     @JoinColumn(name = "page_id")
     private PageEntity page;
 
-    @OneToMany(mappedBy = "event")
+    @OneToMany(mappedBy = "event", fetch = FetchType.EAGER)
     private List<ItemEntity> items;
 
     private String event_name;
