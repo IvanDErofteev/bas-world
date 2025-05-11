@@ -1,8 +1,0 @@
-import axios from "axios";
-
-const API_BASE_URL = "http://localhost:8080/api/events";
-
-export const getAllEvents = () => axios.get(API_BASE_URL);
-export const createEvent = (event) => axios.post(API_BASE_URL, event);
-export const updateEvent = (id, updatedEvent) => axios.put(`${API_BASE_URL}/${id}`, updatedEvent);
-export const deleteEvent = (id) => axios.delete(`${API_BASE_URL}/${id}`);
