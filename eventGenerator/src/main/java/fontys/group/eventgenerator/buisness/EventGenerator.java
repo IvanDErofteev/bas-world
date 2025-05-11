@@ -10,6 +10,7 @@ public class EventGenerator {
 
     public List<Event> generateEvent(long numberEvents, long numberSessions, long numberUsers, long numberPages) {
         List<Event> events = new ArrayList<>();
+        List<String> eventTypes = Arrays.asList("BuyRequest","ProductView","ProductView","ProductView","ProductView","ProductView","ProductView","ProductView","PageView","PageView","PageView","PageView","PageView","ButtonClick","ButtonClick","ButtonClick","ButtonClick","ButtonClick","ButtonClick","LoginAttempt", "LoginSuccess","FilterApplied", "SortChanged")
         for(int i = 0; i < numberEvents; i++) {
             Event  event = Event.builder()
                     .event_id((long) i+1)
@@ -17,7 +18,7 @@ public class EventGenerator {
                     .user_id((long)(Math.random() * numberUsers + 1))
                     .page_id((long)(Math.random() * numberPages + 1))
                     .event_name(StringGenerator.generateString((int)(Math.random() * 22+4)))
-                    .event_type(StringGenerator.generateString((int)(Math.random() * 22+4)))
+                    .event_type(eventTypes.get((long)(Math.random() * eventTypes.size())))
                     .event_subtype(StringGenerator.generateString((int)(Math.random() * 22+4)))
                     .timestamp(generateTimestamp())
                     .build();
@@ -31,14 +32,9 @@ public class EventGenerator {
     public LocalDateTime generateTimestamp() {
             long monthNum = (long)(Math.random()*12+1);
 
-            long year = (long)(Math.random()*6);
-
             long dayNum;
 
-            if(monthNum == 2 && (year == 0 || year == 4)) {
-                dayNum = (long)(Math.random()*29+1);
-            }
-            else if (monthNum == 2){
+            if (monthNum == 2){
                 dayNum = (long)(Math.random()*28+1);
             }
             else if (monthNum == 1 || monthNum == 3 || monthNum == 5 || monthNum == 7 || monthNum == 8 || monthNum == 10 || monthNum == 12) {
@@ -77,6 +73,6 @@ public class EventGenerator {
                 second = "0" + second;
             }
 
-        return LocalDateTime.parse("202"+year+"-"+month+"-"+day+"T"+hour+":"+minute+":"+second);
+        return LocalDateTime.parse("2025-"+month+"-"+day+"T"+hour+":"+minute+":"+second);
     }
 }

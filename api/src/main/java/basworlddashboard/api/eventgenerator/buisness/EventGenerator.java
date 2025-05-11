@@ -6,9 +6,13 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 @Service
 public class EventGenerator {
+
+    private static final List<String> EVENT_TYPES = List.of("click");
+    private final Random random = new Random();
 
     public List<Event> generateEvent(long numberEvents, long numberSessions, long numberUsers, long numberPages) {
         List<Event> events = new ArrayList<>();
@@ -19,21 +23,24 @@ public class EventGenerator {
                     .user_id((long)(Math.random() * numberUsers + 1))
                     .page_id((long)(Math.random() * numberPages + 1))
                     .event_name(StringGenerator.generateString((int)(Math.random() * 22+4)))
-                    .event_type(StringGenerator.generateString((int)(Math.random() * 22+4)))
+                    .event_type(getRandomEventType())
                     .event_subtype(StringGenerator.generateString((int)(Math.random() * 22+4)))
                     .timestamp(generateTimestamp())
                     .build();
             events.add(event);
-
-
         }
         return events;
+    }
+
+    private String getRandomEventType() {
+        return EVENT_TYPES.get(random.nextInt(EVENT_TYPES.size()));
     }
 
     public LocalDateTime generateTimestamp() {
             long monthNum = (long)(Math.random()*12+1);
 
-            long year = (long)(Math.random()*6);
+            //long year = (long)(Math.random()*6);
+            long year = 5; //only for now as we have only 20 events
 
             long dayNum;
 

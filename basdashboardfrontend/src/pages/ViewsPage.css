@@ -84,7 +84,7 @@
 .heatmap-card {
   grid-column: span 2;
   height: 500px;
-  padding: 16px;
+  padding: 10px;
   background: white;
   border-radius: 15px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -94,17 +94,15 @@
   overflow-x: auto;
 }
 
-.heatmap-fixed-wrapper {
-  min-width: 750px;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  flex: 1;
-}
-
 .heatmap-fixed-wrapper .cell:hover {
   outline: 2px solid #333;
   filter: brightness(1.1);
   transform: scale(1.05);
   z-index: 2;
+}
+
+.heatmap-fixed-wrapper {
+  position: sticky;
+  top: 0; /* Keep the heatmap fixed at the top of its section */
+  z-index: 2; /* Ensure it's above the grid and cards */
 }
