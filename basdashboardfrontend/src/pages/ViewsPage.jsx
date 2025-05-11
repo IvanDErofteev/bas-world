@@ -23,14 +23,77 @@ const ViewsPage = () => {
     const [clickData, setClickData] = useState({});
     const [topViews, setTopViews] = useState([]);
     const [heatmap, setHeatmap] = useState([]);
+    const [weeksInMonth, setWeeksInMonth] = useState([]);
 
     // Helper to get ISO week number
-    const getWeekNumber = (date) => {
-        const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-        d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
-        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-        const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-        return weekNo;
+    const getISOWeekNumber = (date) => {
+        const tempDate = new Date(date.getTime());
+        tempDate.setHours(0, 0, 0, 0);
+        // Thursday in current week decides the year.
+        tempDate.setDate(tempDate.getDate() + 3 - ((tempDate.getDay() + 6) % 7));
+        const week1 = new Date(tempDate.getFullYear(), 0, 4);
+        return 1 + Math.round(((tempDate - week1) / 86400000 - 3 + ((week1.getDay() + 6) % 7)) / 7);
+    };
+
+    // Helper to get ISO week year
+    const getISOWeekYear = (date) => {
+        const tempDate = new Date(date.getTime());
+        tempDate.setDate(tempDate.getDate() + 3 - ((tempDate.getDay() + 6) % 7));
+        return tempDate.getFullYear();
+    };
+
+    // Helper to get start date of ISO week
+    const getStartOfISOWeek = (year, week) => {
+        const simple = new Date(year, 0, 1 + (week - 1) * 7);
+        const dow = simple.getDay();
+        const ISOweekStart = simple;
+        if (dow <= 4)
+            ISOweekStart.setDate(simple.getDate() - simple.getDay() + 1);
+        else
+            ISOweekStart.setDate(simple.getDate() + 8 - simple.getDay());
+        return ISOweekStart;
+    };
+
+    // Helper to get end date of ISO week
+    const getEndOfISOWeek = (year, week) => {
+        const startOfWeek = getStartOfISOWeek(year, week);
+        const endOfWeek = new Date(startOfWeek);
+        endOfWeek.setDate(startOfWeek.getDate() + 6);
+        return endOfWeek;
+    };
+
+    // Helper to get all ISO weeks in a given month
+    const getWeeksInMonth = (year, monthIndex) => {
+        const weeks = [];
+        const firstDay = new Date(year, monthIndex, 1);
+        const lastDay = new Date(year, monthIndex + 1, 0);
+
+        let currentDate = new Date(firstDay);
+        currentDate.setDate(currentDate.getDate() - ((currentDate.getDay() + 6) % 7)); // Set to Monday
+
+        while (currentDate <= lastDay) {
+            const isoWeek = getISOWeekNumber(currentDate);
+            const isoYear = getISOWeekYear(currentDate);
+            const weekStart = getStartOfISOWeek(isoYear, isoWeek);
+            const weekEnd = getEndOfISOWeek(isoYear, isoWeek);
+
+            // Check if the week overlaps with the selected month
+            if (
+                (weekStart.getMonth() === monthIndex || weekEnd.getMonth() === monthIndex) &&
+                !weeks.some(w => w.week === isoWeek && w.year === isoYear)
+            ) {
+                weeks.push({
+                    week: isoWeek,
+                    year: isoYear,
+                    start: new Date(weekStart),
+                    end: new Date(weekEnd)
+                });
+            }
+
+            currentDate.setDate(currentDate.getDate() + 7);
+        }
+
+        return weeks;
     };
 
     useEffect(() => {
@@ -40,35 +103,46 @@ const ViewsPage = () => {
                     const events = response.data;
 
                     const selectedMonthIndex = months.indexOf(selectedMonth);
+                    const selectedYear = 2025; // Assuming 2025 as per your requirement
+
+                    const weeks = getWeeksInMonth(selectedYear, selectedMonthIndex);
+                    setWeeksInMonth(weeks);
 
                     // === FILTERED for the line charts ===
                     const filteredEvents = events.filter(event => {
                         const date = new Date(event.timestamp);
-                        return date.getMonth() === selectedMonthIndex;
+                        return date.getFullYear() === selectedYear && date.getMonth() === selectedMonthIndex;
                     });
 
-                    const formattedClickData = filteredEvents.reduce((acc, event) => {
+                    const formattedClickData = {};
+
+                    filteredEvents.forEach(event => {
                         if (event.timestamp && Array.isArray(event.items)) {
                             const date = new Date(event.timestamp);
-                            const week = getWeekNumber(date);
+                            const isoWeek = getISOWeekNumber(date);
+                            const isoYear = getISOWeekYear(date);
 
                             event.items.forEach(item => {
                                 const eventType = item.name?.toLowerCase();
                                 if (!eventType) return;
 
-                                if (!acc[eventType]) acc[eventType] = [];
-                                const weekIndex = week - 1;
-                                acc[eventType][weekIndex] = (acc[eventType][weekIndex] || 0) + 1;
+                                if (!formattedClickData[eventType]) formattedClickData[eventType] = {};
+                                const key = `${isoYear}-W${isoWeek}`;
+                                formattedClickData[eventType][key] = (formattedClickData[eventType][key] || 0) + 1;
                             });
                         }
-                        return acc;
-                    }, {});
+                    });
 
                     // === ALL-TIME for Top Views ===
                     const viewCounts = {};
+
                     events.forEach(event => {
-                        const key = event.event_name;
-                        viewCounts[key] = (viewCounts[key] || 0) + 1;
+                        if (event.items && Array.isArray(event.items)) {
+                            event.items.forEach(item => {
+                                const key = item.brand;
+                                viewCounts[key] = (viewCounts[key] || 0) + 1;
+                            });
+                        }
                     });
                     const formattedTopViews = Object.entries(viewCounts).map(([name, views]) => ({ name, views }));
 
@@ -100,14 +174,15 @@ const ViewsPage = () => {
         fetchData();
     }, [selectedMonth]);
 
-
-    const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
-
     const formatChartData = (type) =>
-        weeks.map((week, i) => ({
-            week,
-            clicks: clickData[type]?.[i] || 0
-        }));
+        weeksInMonth.map(({ week, year, start, end }) => {
+            return {
+                displayLabel: `W${week}`,
+                tooltipLabel: `W${week} (${start.toLocaleDateString()} - ${end.toLocaleDateString()})`,
+                clicks: clickData[type]?.[`${year}-W${week}`] || 0
+            };
+        });
+
 
     const getColor = (val, min, max) => {
         const percent = (val - min) / (max - min);
@@ -143,9 +218,14 @@ const ViewsPage = () => {
                         <ResponsiveContainer width="100%" height="85%">
                             <LineChart data={formatChartData(type)}>
                                 <CartesianGrid strokeDasharray="3 3" />
-                                <XAxis dataKey="week" />
+                                <XAxis dataKey="displayLabel" />
                                 <YAxis />
-                                <Tooltip />
+                                <Tooltip
+                                    labelFormatter={(value, payload) => {
+                                        const entry = payload?.[0]?.payload;
+                                        return entry?.tooltipLabel || value;
+                                    }}
+                                />
                                 <Line
                                     type="monotone"
                                     dataKey="clicks"
@@ -160,25 +240,32 @@ const ViewsPage = () => {
                     </div>
                 ))}
 
+
                 <div className="card chart-card equal-height">
                     <ResponsiveContainer width="100%" height="100%">
-                        <BarChart layout="vertical" data={topViews}>
-                            <XAxis type="number" />
-                            <YAxis type="category" dataKey="name" />
-                            <Tooltip />
+                        <BarChart layout="vertical" data={topViews} margin={{ right: 20 }}>
+                            <XAxis type="number" domain={[0, 'auto']} tick={{ fontSize: 12 }} />
+                            <YAxis
+                                type="category"
+                                dataKey="name"
+                                width={100}
+                                tick={{ fontSize: 12 }}
+                            />
+                            <Tooltip
+                                formatter={(value) => [`${value}`, 'Views']}
+                                labelFormatter={(label) => `Brand: ${label}`}
+                            />
                             <Bar dataKey="views">
                                 {topViews.map((entry, index) => (
                                     <Cell
-                                        key={entry.name}
+                                        key={`cell-${entry.name}`}
                                         fill={barColors[index % barColors.length]}
                                     />
                                 ))}
                             </Bar>
                         </BarChart>
                     </ResponsiveContainer>
-                    <div className="chart-label">
-                        Top Viewed Models
-                    </div>
+                    <div className="chart-label">Top Viewed Models</div>
                 </div>
 
                 {heatmap.length > 0 && heatmap[0].length > 0 && (
@@ -200,7 +287,7 @@ const ViewsPage = () => {
                                     border: '1px solid #ccc',
                                     textAlign: 'center',
                                 })}
-                                cellRender={val => val}
+                                cellRender={(val) => val}
                             />
                         </div>
                     </div>
