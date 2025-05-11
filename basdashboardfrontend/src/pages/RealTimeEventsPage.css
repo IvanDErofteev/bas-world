@@ -1,0 +1,43 @@
+.table-container {
+    padding: 1.5rem;
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+}
+
+.table-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+}
+
+.real-time-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    color: #374151;
+}
+
+.real-time-table th,
+.real-time-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.real-time-table thead {
+    background-color: #f9fafb;
+    color: #374151;
+    font-weight: 600;
+}
+
+.real-time-table tbody tr:nth-child(even) {
+    background-color: #f3f4f6;
+}
+
+.real-time-table tbody tr:hover {
+    background-color: skyblue;
+    transition: background-color 0.2s ease;
+}

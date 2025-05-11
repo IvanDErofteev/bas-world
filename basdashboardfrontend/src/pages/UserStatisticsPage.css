@@ -1,0 +1,3 @@
+.leaflet-heatmap-layer, .leaflet-layer {
+    opacity: 1 !important;
+}
