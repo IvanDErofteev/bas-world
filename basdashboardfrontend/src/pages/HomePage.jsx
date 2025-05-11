@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./HomePage.css";
 import {
   PieChart,
@@ -11,45 +11,11 @@ import {
   LabelList,
   XAxis,
   YAxis,
-  Tooltip
+  Tooltip,
 } from "recharts";
+import { getAllEvents } from "../apis/EventAPI";
 
 const COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff8042", "#8dd1e1"];
-
-const browserData = [
-  { name: "Edge", value: 37.3 },
-  { name: "Firefox", value: 27.4 },
-  { name: "Safari", value: 15.5 },
-  { name: "Opera", value: 12.0 },
-  { name: "Chrome", value: 7.8 },
-];
-
-const osData = [
-  { name: "MacOS", value: 36.4 },
-  { name: "iOS", value: 24.1 },
-  { name: "Linux", value: 24.0 },
-  { name: "Android", value: 8.5 },
-  { name: "Windows", value: 6.9 },
-];
-
-const deviceData = [
-  { name: "Tablet", value: 50.6 },
-  { name: "Desktop", value: 36.4 },
-  { name: "Mobile", value: 13.0 },
-];
-
-const clickData = [
-  { name: "Details Link", clicks: 220 },
-  { name: "Compare Button", clicks: 180 },
-  { name: "Image Gallery", clicks: 160 },
-  { name: "Contact Form", clicks: 150 },
-];
-
-const funnelData = [
-  { value: 3000, name: "Viewed" },
-  { value: 450, name: "Selected" },
-  { value: 34, name: "Buy requested" },
-];
 
 const renderCustomizedLabel = ({ cx, cy, midAngle, outerRadius, name }) => {
   const RADIAN = Math.PI / 180;
@@ -72,6 +38,52 @@ const renderCustomizedLabel = ({ cx, cy, midAngle, outerRadius, name }) => {
 };
 
 export default function Home() {
+  const [browserData, setBrowserData] = useState([]);
+  const [osData, setOsData] = useState([]);
+  const [deviceData, setDeviceData] = useState([]);
+  const [clickData, setClickData] = useState([]);
+  const [funnelData, setFunnelData] = useState([]);
+
+  useEffect(() => {
+    getAllEvents()
+      .then((res) => {
+        const events = res.data;
+
+        const countByField = (items, path) => {
+          const counts = {};
+          items.forEach((item) => {
+            const value = path.split(".").reduce((obj, key) => obj?.[key], item) || "Unknown";
+            counts[value] = (counts[value] || 0) + 1;
+          });
+          return Object.entries(counts).map(([name, value]) => ({ name, value }));
+        };
+
+        setBrowserData(countByField(events, "session.browser.name"));
+        setOsData(countByField(events, "session.operating_system.name"));
+        setDeviceData(countByField(events, "session.device.type"));
+
+        const clicks = {};
+        events.forEach((e) => {
+          if (e.event_type && e.event_type.toLowerCase().includes("click")) {
+            const itemNames = e.items?.map((i) => i.name) || ["Unknown"];
+            itemNames.forEach((name) => {
+              clicks[name] = (clicks[name] || 0) + 1;
+            });
+          }
+        });
+        setClickData(Object.entries(clicks).map(([name, clicks]) => ({ name, clicks })));
+
+        setFunnelData([
+          { name: "Viewed", value: events.length },
+          { name: "Selected", value: events.filter(e => e.event_type === "product_selected").length },
+          { name: "Buy requested", value: events.filter(e => e.event_type === "buy_request").length },
+        ]);
+      })
+      .catch((err) => {
+        console.error("Error fetching analytics data:", err);
+      });
+  }, []);
+
   return (
     <div className="home-container">
       <div className="charts-row">
@@ -86,11 +98,11 @@ export default function Home() {
               cx="50%"
               cy="50%"
               outerRadius={110}
-              labelLine={true}
+              labelLine
               label={renderCustomizedLabel}
             >
               {browserData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                <Cell key={`cell-browser-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>
           </PieChart>
@@ -106,11 +118,11 @@ export default function Home() {
               cx="50%"
               cy="50%"
               outerRadius={110}
-              labelLine={true}
+              labelLine
               label={renderCustomizedLabel}
             >
               {osData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                <Cell key={`cell-os-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>
           </PieChart>
@@ -126,11 +138,11 @@ export default function Home() {
               cx="50%"
               cy="50%"
               outerRadius={110}
-              labelLine={true}
+              labelLine
               label={renderCustomizedLabel}
             >
               {deviceData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                <Cell key={`cell-device-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>
           </PieChart>
