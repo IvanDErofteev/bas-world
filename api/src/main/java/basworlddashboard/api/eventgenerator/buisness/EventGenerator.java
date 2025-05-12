@@ -11,29 +11,35 @@ import java.util.Random;
 @Service
 public class EventGenerator {
 
-    private static final List<String> EVENT_TYPES = List.of("click");
+    private static final List<String> EVENT_TYPES = List.of("click", "buy_request", "product_selected");
     private final Random random = new Random();
 
     public List<Event> generateEvent(long numberEvents, long numberSessions, long numberUsers, long numberPages) {
         List<Event> events = new ArrayList<>();
-        for(int i = 0; i < numberEvents; i++) {
-            Event  event = Event.builder()
-                    .event_id((long) i+1)
-                    .session_id((long)(Math.random() * numberSessions + 1))
-                    .user_id((long)(Math.random() * numberUsers + 1))
-                    .page_id((long)(Math.random() * numberPages + 1))
-                    .event_name(StringGenerator.generateString((int)(Math.random() * 22+4)))
+        for (int i = 0; i < numberEvents; i++) {
+            Event event = Event.builder()
+                    .event_id((long) i + 1)
+                    .session_id((long) (Math.random() * numberSessions + 1))
+                    .user_id((long) (Math.random() * numberUsers + 1))
+                    .page_id((long) (Math.random() * numberPages + 1))
+                    .event_name(StringGenerator.generateString((int) (Math.random() * 22 + 4)))
                     .event_type(getRandomEventType())
-                    .event_subtype(StringGenerator.generateString((int)(Math.random() * 22+4)))
+                    .event_subtype(StringGenerator.generateString((int) (Math.random() * 22 + 4)))
                     .timestamp(generateTimestamp())
                     .build();
             events.add(event);
         }
         return events;
     }
-
     private String getRandomEventType() {
-        return EVENT_TYPES.get(random.nextInt(EVENT_TYPES.size()));
+        double r = Math.random(); //value between 0.0 and 1.0
+        if (r < 0.6) {
+            return "click";
+        } else if (r < 0.9) {
+            return "product_selected";
+        } else {
+            return "buy_request";
+        }
     }
 
     public LocalDateTime generateTimestamp() {
