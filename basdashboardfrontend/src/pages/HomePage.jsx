@@ -75,7 +75,7 @@ export default function Home() {
 
         setFunnelData([
           { name: "Viewed", value: events.length },
-          { name: "Selected", value: events.filter(e => e.event_type === "product_selected").length },
+          { name: "Selected", value: events.filter(e => e.event_type === "product_selected").length + events.filter(e => e.event_type === "buy_request").length },
           { name: "Buy requested", value: events.filter(e => e.event_type === "buy_request").length },
         ]);
       })
@@ -97,7 +97,7 @@ export default function Home() {
               nameKey="name"
               cx="50%"
               cy="50%"
-              outerRadius={110}
+              outerRadius={100}
               labelLine
               label={renderCustomizedLabel}
             >
@@ -117,7 +117,7 @@ export default function Home() {
               nameKey="name"
               cx="50%"
               cy="50%"
-              outerRadius={110}
+              outerRadius={100}
               labelLine
               label={renderCustomizedLabel}
             >
@@ -137,7 +137,7 @@ export default function Home() {
               nameKey="name"
               cx="50%"
               cy="50%"
-              outerRadius={110}
+              outerRadius={100}
               labelLine
               label={renderCustomizedLabel}
             >
@@ -153,7 +153,7 @@ export default function Home() {
           <h3>Clicks per Element</h3>
           <BarChart width={620} height={330} data={clickData} layout="vertical">
             <XAxis type="number" />
-            <YAxis type="category" dataKey="name" />
+            <YAxis type="category" dataKey="name" width={100} />
             <Tooltip />
             <Bar dataKey="clicks" fill="#8884d8" />
           </BarChart>
