@@ -103,6 +103,12 @@
 
 .heatmap-fixed-wrapper {
   position: sticky;
-  top: 0; /* Keep the heatmap fixed at the top of its section */
-  z-index: 2; /* Ensure it's above the grid and cards */
+  top: 0;
+  z-index: 2;
+}
+
+.dropdown-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }

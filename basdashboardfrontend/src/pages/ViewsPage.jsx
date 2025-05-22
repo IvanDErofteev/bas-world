@@ -13,36 +13,35 @@ const months = [
     'September', 'October', 'November', 'December'
 ];
 
+const availableYears = ['2023', '2024', '2025'];
+
 const barColors = ['#8884d8', '#82ca9d', '#ffc658', '#ff7f50', '#a2d2ff'];
 
 const xLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const yLabels = ['0-3', '3-6', '6-9', '9-12', '12-15', '15-18', '18-21', '21-24'];
 
 const ViewsPage = () => {
-    const [selectedMonth, setSelectedMonth] = useState('March');
+    const [viewType, setViewType] = useState('Monthly');
+    const [selectedTimeValue, setSelectedTimeValue] = useState('March');
     const [clickData, setClickData] = useState({});
     const [topViews, setTopViews] = useState([]);
     const [heatmap, setHeatmap] = useState([]);
     const [weeksInMonth, setWeeksInMonth] = useState([]);
 
-    // Helper to get ISO week number
     const getISOWeekNumber = (date) => {
         const tempDate = new Date(date.getTime());
         tempDate.setHours(0, 0, 0, 0);
-        // Thursday in current week decides the year.
         tempDate.setDate(tempDate.getDate() + 3 - ((tempDate.getDay() + 6) % 7));
         const week1 = new Date(tempDate.getFullYear(), 0, 4);
         return 1 + Math.round(((tempDate - week1) / 86400000 - 3 + ((week1.getDay() + 6) % 7)) / 7);
     };
 
-    // Helper to get ISO week year
     const getISOWeekYear = (date) => {
         const tempDate = new Date(date.getTime());
         tempDate.setDate(tempDate.getDate() + 3 - ((tempDate.getDay() + 6) % 7));
         return tempDate.getFullYear();
     };
 
-    // Helper to get start date of ISO week
     const getStartOfISOWeek = (year, week) => {
         const simple = new Date(year, 0, 1 + (week - 1) * 7);
         const dow = simple.getDay();
@@ -54,7 +53,6 @@ const ViewsPage = () => {
         return ISOweekStart;
     };
 
-    // Helper to get end date of ISO week
     const getEndOfISOWeek = (year, week) => {
         const startOfWeek = getStartOfISOWeek(year, week);
         const endOfWeek = new Date(startOfWeek);
@@ -62,22 +60,17 @@ const ViewsPage = () => {
         return endOfWeek;
     };
 
-    // Helper to get all ISO weeks in a given month
     const getWeeksInMonth = (year, monthIndex) => {
         const weeks = [];
         const firstDay = new Date(year, monthIndex, 1);
         const lastDay = new Date(year, monthIndex + 1, 0);
-
         let currentDate = new Date(firstDay);
-        currentDate.setDate(currentDate.getDate() - ((currentDate.getDay() + 6) % 7)); // Set to Monday
-
+        currentDate.setDate(currentDate.getDate() - ((currentDate.getDay() + 6) % 7));
         while (currentDate <= lastDay) {
             const isoWeek = getISOWeekNumber(currentDate);
             const isoYear = getISOWeekYear(currentDate);
             const weekStart = getStartOfISOWeek(isoYear, isoWeek);
             const weekEnd = getEndOfISOWeek(isoYear, isoWeek);
-
-            // Check if the week overlaps with the selected month
             if (
                 (weekStart.getMonth() === monthIndex || weekEnd.getMonth() === monthIndex) &&
                 !weeks.some(w => w.week === isoWeek && w.year === isoYear)
@@ -89,10 +82,8 @@ const ViewsPage = () => {
                     end: new Date(weekEnd)
                 });
             }
-
             currentDate.setDate(currentDate.getDate() + 7);
         }
-
         return weeks;
     };
 
@@ -101,69 +92,53 @@ const ViewsPage = () => {
             getAllEvents()
                 .then(response => {
                     const events = response.data;
+                    let selectedYear = viewType === 'Monthly' ? 2025 : parseInt(selectedTimeValue);
+                    let selectedMonthIndex = months.indexOf(selectedTimeValue);
+                    if (viewType === 'Monthly') {
+                        const weeks = getWeeksInMonth(selectedYear, selectedMonthIndex);
+                        setWeeksInMonth(weeks);
+                    }
 
-                    const selectedMonthIndex = months.indexOf(selectedMonth);
-                    const selectedYear = 2025; // Assuming 2025 as per your requirement
-
-                    const weeks = getWeeksInMonth(selectedYear, selectedMonthIndex);
-                    setWeeksInMonth(weeks);
-
-                    // === FILTERED for the line charts ===
-                    const filteredEvents = events.filter(event => {
-                        const date = new Date(event.timestamp);
-                        return date.getFullYear() === selectedYear && date.getMonth() === selectedMonthIndex;
-                    });
-
+                    const filteredEvents = events.filter(event => event.timestamp && Array.isArray(event.items));
                     const formattedClickData = {};
 
                     filteredEvents.forEach(event => {
-                        if (event.timestamp && Array.isArray(event.items)) {
-                            const date = new Date(event.timestamp);
-                            const isoWeek = getISOWeekNumber(date);
-                            const isoYear = getISOWeekYear(date);
+                        const date = new Date(event.timestamp);
+                        const isoWeek = getISOWeekNumber(date);
+                        const isoYear = getISOWeekYear(date);
+                        const key = `${isoYear}-W${isoWeek}`;
 
-                            event.items.forEach(item => {
-                                const eventType = item.name?.toLowerCase();
-                                if (!eventType) return;
-
-                                if (!formattedClickData[eventType]) formattedClickData[eventType] = {};
-                                const key = `${isoYear}-W${isoWeek}`;
-                                formattedClickData[eventType][key] = (formattedClickData[eventType][key] || 0) + 1;
-                            });
-                        }
+                        event.items.forEach(item => {
+                            const type = item.name?.toLowerCase();
+                            if (!type) return;
+                            if (!formattedClickData[type]) formattedClickData[type] = {};
+                            formattedClickData[type][key] = (formattedClickData[type][key] || 0) + 1;
+                        });
                     });
 
-                    // === ALL-TIME for Top Views ===
                     const viewCounts = {};
-
-                    events.forEach(event => {
-                        if (event.items && Array.isArray(event.items)) {
-                            event.items.forEach(item => {
-                                const key = item.brand;
-                                viewCounts[key] = (viewCounts[key] || 0) + 1;
-                            });
-                        }
+                    filteredEvents.forEach(event => {
+                        event.items.forEach(item => {
+                            const key = item.brand;
+                            viewCounts[key] = (viewCounts[key] || 0) + 1;
+                        });
                     });
                     const formattedTopViews = Object.entries(viewCounts).map(([name, views]) => ({ name, views }));
 
-                    // === ALL-TIME for Heatmap ===
                     const heatMatrix = Array.from({ length: yLabels.length }, () =>
                         Array.from({ length: xLabels.length }, () => 0)
                     );
-
-                    events.forEach(event => {
+                    filteredEvents.forEach(event => {
                         const date = new Date(event.timestamp);
-                        const day = date.getDay(); // Sunday=0
+                        const day = date.getDay();
                         const hour = date.getHours();
-
-                        const col = (day + 6) % 7; // Make Monday=0
-                        const row = Math.floor(hour / 3); // 3-hour blocks
-
+                        const col = (day + 6) % 7;
+                        const row = Math.floor(hour / 3);
                         heatMatrix[row][col]++;
                     });
 
                     setClickData(formattedClickData);
-                    setTopViews(formattedTopViews.sort((a, b) => b.views - a.views).slice(0, 10)); // Top 10
+                    setTopViews(formattedTopViews.sort((a, b) => b.views - a.views).slice(0, 10));
                     setHeatmap(heatMatrix);
                 })
                 .catch(error => {
@@ -172,17 +147,30 @@ const ViewsPage = () => {
         };
 
         fetchData();
-    }, [selectedMonth]);
+    }, [selectedTimeValue, viewType]);
 
-    const formatChartData = (type) =>
-        weeksInMonth.map(({ week, year, start, end }) => {
-            return {
-                displayLabel: `W${week}`,
-                tooltipLabel: `W${week} (${start.toLocaleDateString()} - ${end.toLocaleDateString()})`,
-                clicks: clickData[type]?.[`${year}-W${week}`] || 0
-            };
+    const formatChartData = (type) => {
+        const selectedYear = 2025;
+        const selectedMonthIndex = months.indexOf(selectedTimeValue);
+        return weeksInMonth.map(({ week, year, start, end }) => ({
+            displayLabel: `W${week}`,
+            tooltipLabel: `W${week} (${start.toLocaleDateString()} - ${end.toLocaleDateString()})`,
+            clicks: clickData[type]?.[`${year}-W${week}`] || 0
+        }));
+    };
+
+    const formatYearlyChartData = (type) => {
+        const yearlyData = {};
+        Object.keys(clickData[type] || {}).forEach(key => {
+            const [year] = key.split('-W');
+            yearlyData[year] = (yearlyData[year] || 0) + clickData[type][key];
         });
-
+        return Object.entries(yearlyData).map(([year, clicks]) => ({
+            displayLabel: year,
+            tooltipLabel: `Year ${year}`,
+            clicks
+        }));
+    };
 
     const getColor = (val, min, max) => {
         const percent = (val - min) / (max - min);
@@ -201,22 +189,39 @@ const ViewsPage = () => {
         <div className="views-page">
             <div className="header-row">
                 <h2>Analytics Overview</h2>
-                <select
-                    className="month-select"
-                    value={selectedMonth}
-                    onChange={e => setSelectedMonth(e.target.value)}
-                >
-                    {months.map(month => (
-                        <option key={month}>{month}</option>
-                    ))}
-                </select>
+                <div className="dropdown-group">
+                    <select
+                        className="month-select"
+                        value={selectedTimeValue}
+                        onChange={e => setSelectedTimeValue(e.target.value)}
+                    >
+                        {viewType === 'Monthly'
+                            ? months.map(month => <option key={month}>{month}</option>)
+                            : availableYears.map(year => <option key={year} value={year}>{year}</option>)}
+                    </select>
+
+                    <select
+                        className="month-select"
+                        value={viewType}
+                        onChange={e => {
+                            const newView = e.target.value;
+                            setViewType(newView);
+                            setSelectedTimeValue(newView === 'Monthly' ? 'March' : '2025');
+                        }}
+                    >
+                        <option>Monthly</option>
+                        <option>Yearly</option>
+                    </select>
+                </div>
             </div>
 
             <div className="grid-container">
                 {['tractor', 'truck', 'machinery'].map((type, idx) => (
                     <div key={type} className="card chart-card">
                         <ResponsiveContainer width="100%" height="85%">
-                            <LineChart data={formatChartData(type)}>
+                            <LineChart data={
+                                viewType === 'Monthly' ? formatChartData(type) : formatYearlyChartData(type)
+                            }>
                                 <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis dataKey="displayLabel" />
                                 <YAxis />
@@ -239,7 +244,6 @@ const ViewsPage = () => {
                         </div>
                     </div>
                 ))}
-
 
                 <div className="card chart-card equal-height">
                     <ResponsiveContainer width="100%" height="100%">
