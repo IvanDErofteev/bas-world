@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+@Service
+public class PageGenerator{
 
 private static final String[] VEHICLE_TYPES = {
         "tractorhead", "truck", "light-commercial-vehicle", "construction-equipment",
