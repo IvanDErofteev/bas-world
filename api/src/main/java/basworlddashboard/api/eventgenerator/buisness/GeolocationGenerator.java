@@ -1,76 +1,113 @@
 package basworlddashboard.api.eventgenerator.buisness;
 
 import basworlddashboard.api.eventgenerator.domain.Geolocation;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.locationtech.jts.geom.*;
+import org.locationtech.jts.io.geojson.GeoJsonReader;
 import org.springframework.stereotype.Component;
-import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.io.InputStream;
+import java.util.*;
 
 @Component
 public class GeolocationGenerator {
 
-    private static final List<CountryData> COUNTRIES = List.of(
-            new CountryData("Netherlands", 50.75, 53.5, 3.3, 7.2),
-            new CountryData("Germany", 47.2, 55.1, 5.8, 15.0),
-            new CountryData("France", 41.3, 51.1, -5.1, 9.6),
-            new CountryData("Italy", 36.6, 47.1, 6.6, 18.5),
-            new CountryData("Spain", 36.0, 43.8, -9.3, 3.3),
-            new CountryData("Poland", 49.0, 54.8, 14.1, 24.1),
-            new CountryData("Sweden", 55.2, 69.1, 11.1, 23.0),
-            new CountryData("Norway", 57.9, 71.2, 4.1, 31.0),
-            new CountryData("Belgium", 49.5, 51.5, 2.5, 6.4),
-            new CountryData("Austria", 46.4, 49.0, 9.5, 17.2),
-            new CountryData("Switzerland", 45.8, 47.8, 5.9, 10.5),
-            new CountryData("Portugal", 36.9, 42.2, -9.5, -6.2),
-            new CountryData("Denmark", 54.5, 57.8, 8.1, 12.7),
-            new CountryData("Czech Republic", 48.5, 51.1, 12.1, 18.9),
-            new CountryData("Finland", 59.8, 70.0, 20.6, 31.6),
-            new CountryData("Ireland", 51.4, 55.4, -10.5, -5.3),
-            new CountryData("Greece", 35.0, 41.7, 19.3, 28.2),
-            new CountryData("Romania", 43.5, 48.3, 20.2, 29.6),
-            new CountryData("Hungary", 45.7, 48.6, 16.0, 22.9),
-            new CountryData("Bulgaria", 41.2, 44.2, 22.3, 28.6)
-    );
+    private final Map<String, Geometry> countryShapes = new HashMap<>();
+    private final GeometryFactory geometryFactory = new GeometryFactory();
+    private final Random random = new Random();
 
-    private static class CountryData {
-        String name;
-        double minLat, maxLat;
-        double minLon, maxLon;
-
-        public CountryData(String name, double minLat, double maxLat, double minLon, double maxLon) {
-            this.name = name;
-            this.minLat = minLat;
-            this.maxLat = maxLat;
-            this.minLon = minLon;
-            this.maxLon = maxLon;
-        }
-
-        public double randomLat() {
-            return minLat + Math.random() * (maxLat - minLat);
-        }
-
-        public double randomLon() {
-            return minLon + Math.random() * (maxLon - minLon);
+    public GeolocationGenerator() {
+        try {
+            loadCountryShapes();
+        } catch (Exception e) {
+            System.err.println("Error initializing GeolocationGenerator: " + e.getMessage());
         }
     }
 
+    private void loadCountryShapes() throws Exception {
+        InputStream is = getClass().getResourceAsStream("/countries.geojson");
+
+        if (is == null) {
+            System.err.println("countries.geojson not found in resources.");
+            return;
+        }
+
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(is);
+        GeoJsonReader geoJsonReader = new GeoJsonReader();
+
+        for (JsonNode feature : root.get("features")) {
+            JsonNode propertiesNode = feature.get("properties");
+            if (propertiesNode == null) continue;
+
+            JsonNode nameNode = propertiesNode.get("name");
+            if (nameNode == null) continue;
+
+            String countryName = nameNode.asText();
+            String geometryStr = feature.get("geometry").toString();
+
+            try {
+                Geometry geometry = geoJsonReader.read(geometryStr);
+                countryShapes.put(countryName, geometry);
+            } catch (Exception e) {
+                System.err.println("Invalid geometry for country: " + countryName + " - " + e.getMessage());
+            }
+        }
+    }
+
+    /**
+     * Generate geolocations by picking random points globally and assigning country if inside one.
+     * @param numberGeolocations how many geolocations to generate
+     * @return list of generated Geolocation objects
+     */
     public List<Geolocation> generateGeolocation(long numberGeolocations, long numberSessions) {
         List<Geolocation> geolocations = new ArrayList<>();
-        for (int i = 0; i < numberGeolocations; i++) {
-            CountryData country = COUNTRIES.get((int) (Math.random() * COUNTRIES.size()));
+        long maxAttempts = numberGeolocations * 10; // Avoid infinite loops
+        long attempts = 0;
+        long idCounter = 1;
 
-            Geolocation geolocation = Geolocation.builder()
-                    .geolocation_id((long) i + 1)
-                    .longitude(String.format("%.2f", country.randomLon()))
-                    .latitude(String.format("%.2f", country.randomLat()))
-                    .country(country.name)
-                    .region(StringGenerator.generateString((int) (Math.random() * 31 + 5)))
-                    .city(StringGenerator.generateString((int) (Math.random() * 21 + 5)))
-                    .build();
-
-            geolocations.add(geolocation);
+        if (countryShapes.isEmpty()) {
+            System.err.println("No country shapes loaded. Cannot generate geolocations.");
+            return geolocations;
         }
+
+        while (geolocations.size() < numberGeolocations && attempts < maxAttempts) {
+            attempts++;
+
+            // Random global coordinate
+            double lon = -180 + random.nextDouble() * 360; // -180 to 180
+            double lat = -90 + random.nextDouble() * 180;  // -90 to 90
+            Coordinate coord = new Coordinate(lon, lat);
+            Point point = geometryFactory.createPoint(coord);
+
+            // Check if point is inside any country
+            String foundCountry = null;
+            for (Map.Entry<String, Geometry> entry : countryShapes.entrySet()) {
+                if (entry.getValue().contains(point)) {
+                    foundCountry = entry.getKey();
+                    break;
+                }
+            }
+
+            if (foundCountry != null) {
+                Geolocation geolocation = Geolocation.builder()
+                        .geolocation_id(idCounter++)
+                        .longitude(String.format("%.4f", coord.x))
+                        .latitude(String.format("%.4f", coord.y))
+                        .country(foundCountry)
+                        .region(StringGenerator.generateString(random.nextInt(31) + 5))
+                        .city(StringGenerator.generateString(random.nextInt(21) + 5))
+                        .build();
+
+                geolocations.add(geolocation);
+            }
+        }
+
+        if (attempts >= maxAttempts) {
+            System.err.println("Max attempts reached before generating all geolocations.");
+        }
+
         return geolocations;
     }
 }

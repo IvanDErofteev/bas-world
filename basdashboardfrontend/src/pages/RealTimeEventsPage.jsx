@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import {
     useReactTable,
     getCoreRowModel,
     flexRender,
     createColumnHelper,
 } from "@tanstack/react-table";
+import { Client } from "@stomp/stompjs";
+import SockJS from "sockjs-client";
 import './RealTimeEventsPage.css';
-import { getAllEvents } from "../apis/EventAPI"; // adjust path if needed
+import { getAllEvents } from "../apis/EventAPI";
 
 const columnHelper = createColumnHelper();
 
@@ -29,31 +31,66 @@ const RealTimeEvents = () => {
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    const client = useRef(null);
+
+    // Función para mapear los eventos tal como haces en el fetch
+    const mapEvents = (events) =>
+        events.map((event) => ({
+            event_id: event.event_id,
+            userName: event.session?.user?.person_email || "N/A",
+            location: event.session?.geolocation?.country || "N/A",
+            browser: event.session?.browser?.name || "N/A",
+            os: event.session?.operating_system?.name || "N/A",
+            date: new Date(event.timestamp).toLocaleDateString(),
+            hour: new Date(event.timestamp).toLocaleTimeString(),
+            pageId: event.page?.page_id || "N/A",
+            eventType: event.event_type || "N/A",
+            device: event.session?.device?.type || "N/A",
+            item: event.items?.map(i => i.name).join(", ") || "N/A",
+            brand: event.items?.map(i => i.brand).join(", ") || "N/A"
+        }));
+
     useEffect(() => {
+        // Fetch inicial para cargar eventos
         getAllEvents()
             .then((res) => {
-                const flatData = res.data.map((event) => ({
-                    event_id: event.event_id,
-                    userName: event.session?.user?.person_email || "N/A",
-                    location: event.session?.geolocation?.country || "N/A",
-                    browser: event.session?.browser?.name || "N/A",
-                    os: event.session?.operating_system?.name || "N/A",
-                    date: new Date(event.timestamp).toLocaleDateString(),
-                    hour: new Date(event.timestamp).toLocaleTimeString(),
-                    pageId: event.page?.page_id || "N/A",
-                    eventType: event.event_type || "N/A",
-                    device: event.session?.device?.type || "N/A",
-                    item: event.items?.map(i => i.name).join(", ") || "N/A",
-                    brand: event.items?.map(i => i.brand).join(", ") || "N/A"
-                }));
-    
-                console.log("Mapped data:", flatData);
-                setData(flatData);
+                setData(mapEvents(res.data));
             })
             .catch((err) => {
                 console.error("Failed to fetch events:", err);
             })
             .finally(() => setLoading(false));
+
+        // Configurar cliente STOMP sobre SockJS
+        client.current = new Client({
+            webSocketFactory: () => new SockJS("http://localhost:8080/ws"),
+            debug: (str) => {
+                // Puedes activar esto para debuguear la conexión
+                // console.log(str);
+            },
+            reconnectDelay: 5000,
+            onConnect: () => {
+                client.current.subscribe("/topic/events", (message) => {
+                    if (message.body) {
+                        const newEvents = JSON.parse(message.body);
+                        setData(mapEvents(newEvents));
+                    }
+                });
+            },
+            onStompError: (frame) => {
+                console.error("Broker reported error: " + frame.headers["message"]);
+                console.error("Additional details: " + frame.body);
+            },
+        });
+
+        client.current.activate();
+
+        // Cleanup on unmount
+        return () => {
+            if (client.current) {
+                client.current.deactivate();
+            }
+        };
     }, []);
 
     const table = useReactTable({

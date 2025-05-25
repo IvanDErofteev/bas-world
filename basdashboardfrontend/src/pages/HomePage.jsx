@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import "./HomePage.css";
 import {
   PieChart,
@@ -13,7 +13,9 @@ import {
   YAxis,
   Tooltip,
 } from "recharts";
-import { getAllEvents } from "../apis/EventAPI";
+
+import { Client } from "@stomp/stompjs";
+import SockJS from "sockjs-client";
 
 const COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff8042", "#8dd1e1"];
 
@@ -43,49 +45,91 @@ export default function Home() {
   const [deviceData, setDeviceData] = useState([]);
   const [clickData, setClickData] = useState([]);
   const [funnelData, setFunnelData] = useState([]);
+  
+  const clientRef = useRef(null);
+
+  // Procesar eventos recibidos y actualizar estados
+  const processEvents = (events) => {
+    // Igual que antes:
+    const countByField = (items, path) => {
+      const counts = {};
+      items.forEach((item) => {
+        const value = path.split(".").reduce((obj, key) => obj?.[key], item) || "Unknown";
+        counts[value] = (counts[value] || 0) + 1;
+      });
+      return Object.entries(counts).map(([name, value]) => ({ name, value }));
+    };
+
+    setBrowserData(countByField(events, "session.browser.name"));
+    setOsData(countByField(events, "session.operating_system.name"));
+    setDeviceData(countByField(events, "session.device.type"));
+
+    const clicks = {};
+    events.forEach((e) => {
+      if (e.event_type && e.event_type.toLowerCase().includes("click")) {
+        const itemNames = e.items?.map((i) => i.name) || ["Unknown"];
+        itemNames.forEach((name) => {
+          clicks[name] = (clicks[name] || 0) + 1;
+        });
+      }
+    });
+    setClickData(Object.entries(clicks).map(([name, clicks]) => ({ name, clicks })));
+
+    setFunnelData([
+      { name: "Viewed", value: events.length },
+      { name: "Selected", value: events.filter(e => e.event_type === "product_selected").length + events.filter(e => e.event_type === "buy_request").length },
+      { name: "Buy requested", value: events.filter(e => e.event_type === "buy_request").length },
+    ]);
+  };
 
   useEffect(() => {
-    getAllEvents()
-      .then((res) => {
-        const events = res.data;
+    // Crear cliente STOMP con SockJS
+    const socketUrl = "http://localhost:8080/ws"; // URL HTTP para SockJS
 
-        const countByField = (items, path) => {
-          const counts = {};
-          items.forEach((item) => {
-            const value = path.split(".").reduce((obj, key) => obj?.[key], item) || "Unknown";
-            counts[value] = (counts[value] || 0) + 1;
-          });
-          return Object.entries(counts).map(([name, value]) => ({ name, value }));
-        };
+    clientRef.current = new Client({
+      webSocketFactory: () => new SockJS(socketUrl),
+      debug: (str) => {
+        console.log("[STOMP]", str);
+      },
+      reconnectDelay: 5000,
+      onConnect: (frame) => {
+        console.log("Connected to STOMP broker");
 
-        setBrowserData(countByField(events, "session.browser.name"));
-        setOsData(countByField(events, "session.operating_system.name"));
-        setDeviceData(countByField(events, "session.device.type"));
-
-        const clicks = {};
-        events.forEach((e) => {
-          if (e.event_type && e.event_type.toLowerCase().includes("click")) {
-            const itemNames = e.items?.map((i) => i.name) || ["Unknown"];
-            itemNames.forEach((name) => {
-              clicks[name] = (clicks[name] || 0) + 1;
-            });
+        // Suscribirse al topic de eventos
+        clientRef.current.subscribe("/topic/events", (message) => {
+          if (message.body) {
+            const events = JSON.parse(message.body);
+            processEvents(events);
           }
         });
-        setClickData(Object.entries(clicks).map(([name, clicks]) => ({ name, clicks })));
 
-        setFunnelData([
-          { name: "Viewed", value: events.length },
-          { name: "Selected", value: events.filter(e => e.event_type === "product_selected").length + events.filter(e => e.event_type === "buy_request").length },
-          { name: "Buy requested", value: events.filter(e => e.event_type === "buy_request").length },
-        ]);
-      })
-      .catch((err) => {
-        console.error("Error fetching analytics data:", err);
-      });
+        // Opcional: pedir datos iniciales por HTTP o mandar mensaje al servidor STOMP para que envie datos
+        // Aquí como tienes endpoint REST, puedes llamar fetch para obtener datos iniciales:
+        fetch("http://localhost:8080/api/events")
+          .then(res => res.json())
+          .then(events => {
+            processEvents(events);
+          })
+          .catch(console.error);
+      },
+      onStompError: (frame) => {
+        console.error("Broker reported error: ", frame.headers["message"]);
+        console.error("Details: ", frame.body);
+      },
+    });
+
+    clientRef.current.activate();
+
+    return () => {
+      if (clientRef.current) {
+        clientRef.current.deactivate();
+      }
+    };
   }, []);
 
   return (
     <div className="home-container">
+      {/* Tus gráficos iguales */}
       <div className="charts-row">
         <div className="chart-box">
           <h3>Browser Usage Distribution</h3>
