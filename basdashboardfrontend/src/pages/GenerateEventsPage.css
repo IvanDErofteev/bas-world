@@ -90,3 +90,17 @@
     background-color: #f8d7da;
     color: #721c24;
 }
+
+.status-realtime {
+  margin-top: 12px;
+  color: #0b7285;
+  font-weight: bold;
+  animation: fadeInOut 5s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
