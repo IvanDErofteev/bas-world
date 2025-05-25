@@ -13,7 +13,7 @@ const months = [
     'May', 'June', 'July', 'August',
     'September', 'October', 'November', 'December'
 ];
-
+const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const availableYears = ['2023', '2024', '2025'];
 const barColors = ['#8884d8', '#82ca9d', '#ffc658', '#ff7f50', '#a2d2ff'];
 const xLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -156,14 +156,23 @@ const ViewsPage = () => {
         }));
 
     const formatYearlyChartData = (type) => {
-        const yearly = {};
-        Object.keys(clickData[type] || {}).forEach(key => {
-            const [year] = key.split('-W');
-            yearly[year] = (yearly[year] || 0) + clickData[type][key];
+        const monthly = new Array(12).fill(0);
+        Object.entries(clickData[type] || {}).forEach(([key, value]) => {
+            const match = key.match(/^(\d+)-W(\d+)$/);
+            if (!match) return;
+            const [_, yearStr, weekStr] = match;
+            if (yearStr !== selectedTimeValue) return;
+
+            const weekNumber = parseInt(weekStr);
+            const jan1 = new Date(`${yearStr}-01-01`);
+            const date = new Date(jan1.setDate(jan1.getDate() + (weekNumber - 1) * 7));
+            const monthIndex = date.getMonth();
+            monthly[monthIndex] += value;
         });
-        return Object.entries(yearly).map(([year, clicks]) => ({
-            displayLabel: year,
-            tooltipLabel: `Year ${year}`,
+
+        return monthly.map((clicks, i) => ({
+            displayLabel: shortMonths[i],
+            tooltipLabel: `${shortMonths[i]} ${selectedTimeValue}`,
             clicks
         }));
     };
