@@ -9,7 +9,7 @@ import java.util.List;
 public class BrowserGenerator {
 
     List<String> languages = Arrays.asList("Arabic", "Bulgarian", "Danish", "German", "English", "Spanish", "Finnish", "French", "Croatian", "Italian", "Dutch", "Norwegian", "Polish", "Portuguese", "Romanian", "Russian", "Swedish");
-    List<String> browsers = Arrays.asList("Google Chrome", "Microsoft Edge", "Firefox", "Safari", "Opera");
+    List<String> mockBrowsers = Arrays.asList("Google Chrome", "Microsoft Edge", "Firefox", "Safari", "Opera");
 
     public List<Browser> generateBrowsers(long numberBrowsers, long numberSessions)  {
         List<Browser> browsers = new ArrayList<>();
@@ -17,7 +17,7 @@ public class BrowserGenerator {
             Browser browser = Browser.builder()
                     .browser_id((long) i+1)
                     .session_id((long)(Math.random() * numberSessions + 1))
-                    .name(String.valueOf(browsers.get((int)(Math.random() * browsers.size()))))
+                    .name(String.valueOf(mockBrowsers.get((int)(Math.random() * mockBrowsers.size()))))
                     .version("v" + (int)(Math.random() * 10) + "." + (int)(Math.random() * 10))
                     .viewport_width((long)(Math.random() * 1120 + 801))
                     .viewport_height((long)(Math.random() * 480 + 601))
