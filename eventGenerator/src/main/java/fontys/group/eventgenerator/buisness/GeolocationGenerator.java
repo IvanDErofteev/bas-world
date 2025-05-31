@@ -3,6 +3,7 @@ package fontys.group.eventgenerator.buisness;
 import fontys.group.eventgenerator.domain.Geolocation;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class GeolocationGenerator {
@@ -14,7 +15,7 @@ public class GeolocationGenerator {
         List<String> cities = Arrays.asList("Amsterdam", "Eindhoven", "Paris", "Frankfurt", "Rome", "Madrid", "Stockholm", "Moscow", "Helsinki", "Prague", "Milan", "Dublin", "Berlin", "Budapest", "Lisbon", "Athens", "Nice", "Oslo", "Bern", "Vienna", "Valletta", "Sofia", "Zurich", "Zagreb", "Karlovy Vary", "Heraklion", "Bucharest", "Nicosia", "Ljubljana", "Germany (Central)");
         List<String> countries = Arrays.asList("Netherlands", "Netherlands", "France", "Germany", "Italy", "Spain", "Sweden", "Russia", "Finland", "Czech Republic", "Italy", "Ireland", "Germany", "Hungary", "Portugal", "Greece", "France", "Norway", "Switzerland", "Austria", "Malta", "Bulgaria", "Switzerland", "Croatia", "Czech Republic", "Greece", "Romania", "Cyprus", "Slovenia", "Germany");
         List<String> regions = Arrays.asList("North Holland", "North Brabant", "Île-de-France", "Hesse", "Lazio", "Community of Madrid", "Stockholm County", "Moscow Oblast", "Uusimaa", "Prague Region", "Lombardy", "Leinster", "Berlin", "Central Hungary", "Lisbon District", "Attica", "Provence-Alpes-Côte d'Azur", "Oslo County", "Canton of Bern", "Vienna", "South Eastern Region", "Sofia City Province", "Zurich Canton", "Zagreb County", "Karlovy Vary Region", "Crete", "Bucharest Municipality", "Nicosia District", "Central Slovenia", "Federal Republic");
-        long location = Math.random() * cities.size();
+        int location = (int)(Math.random() * cities.size());
         for(int i = 0; i < numberGeolocations; i++) {
             Geolocation geolocation = Geolocation.builder()
                     .geolocation_id((long) i+1)
