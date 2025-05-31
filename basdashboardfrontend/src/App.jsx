@@ -1,5 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { SlideshowProvider } from './context/SlideshowContext';
+import { useSlideshow } from './context/SlideshowContext';
 import SideBar from "./components/SideBar/SideBar.jsx";
 import Header from "./components/Header/Header.jsx";
 import ViewsPage from "./pages/ViewsPage.jsx";
@@ -9,28 +11,43 @@ import UserStatisticsFullPage from "./pages/UserStatisticsFullPage.jsx";
 import RealTimeEventsPage from "./pages/RealTimeEventsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import GenerateEventsPage from "./pages/GenerateEventsPage.jsx";
+import SlideshowExit from './components/SlideshowExit/SlideshowExit';
 
-function App() {
+const AppContent = () => {
+    const { handleMouseMove, isSlideshowActive, isCursorMoving } = useSlideshow();
+
+    return (
+        <div 
+            className={`app ${isSlideshowActive && !isCursorMoving ? 'hide-cursor' : ''}`} 
+            onMouseMove={handleMouseMove}
+        >
+            <Header />
+            <div className="container">
+                <SideBar />
+                <div className="content">
+                    <Routes>
+                        <Route path="/" element={<HomePage/>} />
+                        <Route path="/Views" element={<ViewsPage />} />
+                        <Route path="/UserStatisticsFull" element={<UserStatisticsFullPage />} />
+                        <Route path="/UserStatistics" element={<UserStatisticsPage />} />
+                        <Route path="/RealTimeEvents" element={<RealTimeEventsPage/>} />
+                        <Route path="/EventGenerator" element={<GenerateEventsPage/>}/>
+                    </Routes>
+                </div>
+                <SlideshowExit />
+            </div>
+        </div>
+    );
+};
+
+const App = () => {
     return (
         <Router>
-            <div className="app-wrapper">
-                <Header />
-                <div className="container">
-                    <SideBar />
-                    <div className="content">
-                        <Routes>
-                            <Route path="/" element={<HomePage/>} />
-                            <Route path="/Views" element={<ViewsPage />} /> {/* ← Aquí se reemplaza */}
-                            <Route path="/UserStatisticsFull" element={<UserStatisticsFullPage />} />
-                            <Route path="/UserStatistics" element={<UserStatisticsPage />} />
-                            <Route path="/RealTimeEvents" element={<RealTimeEventsPage/>} />
-                            <Route path="/EventGenerator" element={<GenerateEventsPage/>}/>
-                        </Routes>
-                    </div>
-                </div>
-            </div>
+            <SlideshowProvider>
+                <AppContent />
+            </SlideshowProvider>
         </Router>
     );
-}
+};
 
 export default App;

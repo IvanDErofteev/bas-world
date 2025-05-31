@@ -57,3 +57,24 @@ a:hover::after{
     width: 40px;
     height: 40px;
 }
+
+.slideshow-toggle {
+    margin-top: auto;
+    padding: 20px;
+}
+
+.slideshow-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.slideshow-button:hover {
+    background-color: #45a049;
+}
