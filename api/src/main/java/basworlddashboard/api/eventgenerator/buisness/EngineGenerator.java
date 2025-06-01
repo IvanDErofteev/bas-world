@@ -16,7 +16,6 @@ public class EngineGenerator {
         List<Engine> engines = new ArrayList<>();
         for(int i = 0; i < numberEngines; i++) {
             Engine engine = Engine.builder()
-                    .engine_id((long) i+1)
                     .name(browserName.get((int)(Math.random()*browserName.size())))
                     .version("v" + (int)(Math.random() * 10) + "." + (int)(Math.random() * 10))
                     .build();

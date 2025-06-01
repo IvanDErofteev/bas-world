@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 public class SessionEntity {
 
     @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)   
     private Long session_id;
 
     @ManyToOne

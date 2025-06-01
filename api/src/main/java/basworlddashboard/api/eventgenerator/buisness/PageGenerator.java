@@ -128,7 +128,6 @@ public List<Page> generatePage(long numberPages) {
         String designSize = StringGenerator.generateString((int)(Math.random() * 30 + 8));
 
         Page page = Page.builder()
-                .page_id((long) i + 1)
                 .title(title)
                 .url(vehicleUrl)
                 .canonical_url(vehicleUrl)

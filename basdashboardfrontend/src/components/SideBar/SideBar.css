@@ -61,6 +61,9 @@ a:hover::after{
 .slideshow-toggle {
     margin-top: auto;
     padding: 20px;
+
+    padding-bottom: 0px !important;
+    border-bottom: 0px solid #006400 !important;
 }
 
 .slideshow-button {

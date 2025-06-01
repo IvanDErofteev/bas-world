@@ -1,5 +1,6 @@
 import React from 'react';
 import { useSlideshow } from '../../context/SlideshowContext';
+import SlideshowSettings from '../SlideshowSettings/SlideshowSettings';
 import './SlideshowExit.css';
 
 const SlideshowExit = () => {
@@ -8,12 +9,15 @@ const SlideshowExit = () => {
     if (!showExitButton) return null;
 
     return (
-        <button 
-            className="slideshow-exit-button"
-            onClick={toggleSlideshow}
-        >
-            Exit Slideshow
-        </button>
+        <>
+            <SlideshowSettings />
+            <button 
+                className="slideshow-exit-button"
+                onClick={toggleSlideshow}
+            >
+                Exit Slideshow
+            </button>
+        </>
     );
 };
 

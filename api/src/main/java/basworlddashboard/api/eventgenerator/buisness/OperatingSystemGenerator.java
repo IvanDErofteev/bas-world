@@ -16,7 +16,6 @@ public class OperatingSystemGenerator {
 
         for(int i = 0; i < numberOSs; i++) {
             OperatingSystem operatingSystem = OperatingSystem.builder()
-                    .os_id((long) i+1)
                     .name(names.get((int)(Math.random()*names.size())))
                     .version("v" + (int)(Math.random() * 10) + "." + (int)(Math.random() * 10))
                     .build();

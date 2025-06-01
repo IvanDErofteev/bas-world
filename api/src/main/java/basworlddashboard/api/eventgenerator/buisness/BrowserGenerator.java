@@ -16,7 +16,6 @@ public class BrowserGenerator {
         List<Browser> browsers = new ArrayList<>();
         for(int i = 0; i < numberBrowsers; i++) {
             Browser browser = Browser.builder()
-                    .browser_id((long) i+1)
                     .name(browserName.get((int)(Math.random()*browserName.size())))
                     .version("v" + (int)(Math.random() * 10) + "." + (int)(Math.random() * 10))
                     .viewport_width((long)(Math.random() * 1120 + 801))

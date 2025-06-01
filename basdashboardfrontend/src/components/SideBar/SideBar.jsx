@@ -27,7 +27,7 @@ const SideBar = () => {
                     <NavLink to="/RealTimeEvents" activeClassName="active">Real-Time Events</NavLink>
                     <img src="/src/images/RealTimeEvents.png" alt="RealTimeEvents Icon" className="icon" />
                 </li>
-                <li className="slideshow-toggle">
+                <li className="slideshow-toggle" styles={{paddingBottom: "0px !important", borderBottom: "0px solid #006400 !important"}}>
                     <button onClick={toggleSlideshow} className="slideshow-button">
                         Start Slideshow
                     </button>

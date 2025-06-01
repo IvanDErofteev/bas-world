@@ -9,10 +9,11 @@ export const SlideshowProvider = ({ children }) => {
     const [isSlideshowActive, setIsSlideshowActive] = useState(false);
     const [showExitButton, setShowExitButton] = useState(false);
     const [isCursorMoving, setIsCursorMoving] = useState(false);
+    const [timerDuration, setTimerDuration] = useState(15000); // Default 15 seconds
     const navigate = useNavigate();
     const hideTimeoutRef = useRef(null);
 
-    const pages = ['/', '/Views', '/UserStatistics', '/RealTimeEvents'];
+    const pages = ['/', '/Views', '/UserStatistics'];
     const [currentPageIndex, setCurrentPageIndex] = useState(0);
 
     useEffect(() => {
@@ -24,7 +25,7 @@ export const SlideshowProvider = ({ children }) => {
                     navigate(pages[nextIndex]);
                     return nextIndex;
                 });
-            }, 15000); // 15 seconds
+            }, timerDuration);
         }
 
         return () => {
@@ -32,7 +33,7 @@ export const SlideshowProvider = ({ children }) => {
                 clearInterval(interval);
             }
         };
-    }, [isSlideshowActive, navigate]);
+    }, [isSlideshowActive, navigate, timerDuration]);
 
     const toggleSlideshow = () => {
         setIsSlideshowActive(!isSlideshowActive);
@@ -73,6 +74,8 @@ export const SlideshowProvider = ({ children }) => {
                 isSlideshowActive,
                 showExitButton,
                 isCursorMoving,
+                timerDuration,
+                setTimerDuration,
                 toggleSlideshow,
                 handleMouseMove
             }}

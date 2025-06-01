@@ -12,7 +12,6 @@ public class UserGenerator {
         List<User> users = new ArrayList<>();
         for(int i = 0; i < numberUsers; i++) {
             User user = User.builder()
-                    .user_id((long) i+1)
                     .user_email(StringGenerator.generateString((int)(Math.random() * 6+10))+"@email.com")
                     .person_id((long)(Math.random() * 100+1))
                     .person_email(StringGenerator.generateString((int)(Math.random() * 6+10))+"@email.com")

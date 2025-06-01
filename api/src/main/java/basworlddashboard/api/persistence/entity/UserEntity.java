@@ -15,6 +15,7 @@ import lombok.NoArgsConstructor;
 public class UserEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long user_id;
     private String user_email;
     private Long person_id;

@@ -1,5 +1,5 @@
 CREATE TABLE browsers (
-                          browser_id BIGINT PRIMARY KEY,
+                          browser_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                           name VARCHAR(255),
                           version VARCHAR(255),
                           viewport_width BIGINT,
@@ -11,7 +11,7 @@ CREATE TABLE browsers (
 );
 
 CREATE TABLE devices (
-                         device_id BIGINT PRIMARY KEY,
+                         device_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                          type VARCHAR(255),
                          vendor VARCHAR(255),
                          model VARCHAR(255),
@@ -20,13 +20,13 @@ CREATE TABLE devices (
 );
 
 CREATE TABLE engines (
-                         engine_id BIGINT PRIMARY KEY,
+                         engine_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                          name VARCHAR(255),
                          version VARCHAR(255)
 );
 
 CREATE TABLE geolocations (
-                              geolocation_id BIGINT PRIMARY KEY,
+                              geolocation_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                               latitude VARCHAR(255),
                               longitude VARCHAR(255),
                               country VARCHAR(255),
@@ -35,13 +35,13 @@ CREATE TABLE geolocations (
 );
 
 CREATE TABLE operating_systems (
-                                   os_id BIGINT PRIMARY KEY,
+                                   os_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                                    name VARCHAR(255),
                                    version VARCHAR(255)
 );
 
 CREATE TABLE users (
-                       user_id BIGINT PRIMARY KEY,
+                       user_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                        user_email VARCHAR(255),
                        person_id BIGINT,
                        person_email VARCHAR(255),
@@ -50,7 +50,7 @@ CREATE TABLE users (
 );
 
 CREATE TABLE sessions (
-                          session_id BIGINT PRIMARY KEY,
+                          session_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                           browser_id BIGINT,
                           user_id BIGINT,
                           os_id BIGINT,
@@ -76,7 +76,7 @@ CREATE TABLE sessions (
 );
 
 CREATE TABLE pages (
-                       page_id BIGINT PRIMARY KEY,
+                       page_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                        title VARCHAR(255),
                        url VARCHAR(2048),
                        canonical_url VARCHAR(2048),
@@ -84,7 +84,7 @@ CREATE TABLE pages (
 );
 
 CREATE TABLE events (
-                        event_id BIGINT PRIMARY KEY,
+                        event_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                         session_id BIGINT,
                         page_id BIGINT,
                         event_name VARCHAR(255),
@@ -96,8 +96,7 @@ CREATE TABLE events (
 );
 
 CREATE TABLE items (
-                       item_id BIGINT PRIMARY KEY,
-                       event_id BIGINT,
+                       item_id BIGINT AUTO_INCREMENT PRIMARY KEY,
                        name VARCHAR(255),
                        brand VARCHAR(255),
                        affiliation VARCHAR(255),
@@ -108,6 +107,13 @@ CREATE TABLE items (
                        list_name VARCHAR(255),
                        item_index BIGINT,
                        price DOUBLE,
-                       quantity BIGINT,
-                       CONSTRAINT fk_item_event FOREIGN KEY (event_id) REFERENCES events(event_id) ON DELETE CASCADE
+                       quantity BIGINT
+);
+
+CREATE TABLE event_items (
+    event_id BIGINT,
+    item_id BIGINT,
+    PRIMARY KEY (event_id, item_id),
+    CONSTRAINT fk_event_items_event FOREIGN KEY (event_id) REFERENCES events(event_id) ON DELETE CASCADE,
+    CONSTRAINT fk_event_items_item FOREIGN KEY (item_id) REFERENCES items(item_id) ON DELETE CASCADE
 );

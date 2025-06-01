@@ -7,7 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.mapping.Join;
+
+import java.util.List;
 
 @Entity
 @Table(name = "items")
@@ -18,13 +19,12 @@ import org.hibernate.mapping.Join;
 public class ItemEntity {
 
     @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) 
     private Long item_id;
 
-    @ManyToOne
-    @JoinColumn(name = "event_id")
-    @JsonIgnore
-    private EventEntity event;
+    @ManyToMany(mappedBy = "items", fetch = FetchType.LAZY)
+    @JsonBackReference
+    private List<EventEntity> events;
 
     private String name;
     private String brand;

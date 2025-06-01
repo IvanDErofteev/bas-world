@@ -46,7 +46,7 @@ const UserStatisticsPage = () => {
                 blur: 20,
                 maxZoom: 10,
                 max: 1,
-                minOpacity: 0.3,
+                minOpacity: 0.1,
                 gradient: {
                     0.1: 'cyan',
                     0.2: 'blue',

@@ -6,9 +6,6 @@ import {
   Cell,
   BarChart,
   Bar,
-  FunnelChart,
-  Funnel,
-  LabelList,
   XAxis,
   YAxis,
   Tooltip,
@@ -44,7 +41,8 @@ export default function Home() {
   const [osData, setOsData] = useState([]);
   const [deviceData, setDeviceData] = useState([]);
   const [clickData, setClickData] = useState([]);
-  const [funnelData, setFunnelData] = useState([]);
+  const [eventTypeData, setEventTypeData] = useState([]);
+  const [engineData, setEngineData] = useState([]);
   
   const clientRef = useRef(null);
 
@@ -63,11 +61,12 @@ export default function Home() {
     setBrowserData(countByField(events, "session.browser.name"));
     setOsData(countByField(events, "session.operating_system.name"));
     setDeviceData(countByField(events, "session.device.type"));
+    setEngineData(countByField(events, "session.engine.name"));
 
     const clicks = {};
     events.forEach((e) => {
-      if (e.event_type && e.event_type.toLowerCase().includes("click")) {
-        const itemNames = e.items?.map((i) => i.name) || ["Unknown"];
+      if (e.event_type && e.event_type.toLowerCase().includes("select_item")) {
+        const itemNames = e.items?.map((i) => i.category2) || ["Unknown"];
         itemNames.forEach((name) => {
           clicks[name] = (clicks[name] || 0) + 1;
         });
@@ -75,11 +74,24 @@ export default function Home() {
     });
     setClickData(Object.entries(clicks).map(([name, clicks]) => ({ name, clicks })));
 
-    setFunnelData([
-      { name: "Viewed", value: events.length },
-      { name: "Selected", value: events.filter(e => e.event_type === "product_selected").length + events.filter(e => e.event_type === "buy_request").length },
-      { name: "Buy requested", value: events.filter(e => e.event_type === "buy_request").length },
-    ]);
+    // Count event types
+    const eventTypes = {};
+    const targetEvents = ["page_visit", "view_item_list", "select_item", "sort", "element_interaction"];
+    
+    const formatEventName = (eventType) => {
+      return eventType
+        .split('_')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+    };
+
+    events.forEach((e) => {
+      if (e.event_type && targetEvents.includes(e.event_type)) {
+        const formattedName = formatEventName(e.event_type);
+        eventTypes[formattedName] = (eventTypes[formattedName] || 0) + 1;
+      }
+    });
+    setEventTypeData(Object.entries(eventTypes).map(([name, count]) => ({ name, count })));
   };
 
   useEffect(() => {
@@ -129,11 +141,10 @@ export default function Home() {
 
   return (
     <div className="home-container">
-      {/* Tus gráficos iguales */}
       <div className="charts-row">
         <div className="chart-box">
           <h3>Browser Usage Distribution</h3>
-          <PieChart width={400} height={360}>
+          <PieChart width={360} height={360}>
             <Tooltip />
             <Pie
               data={browserData}
@@ -144,6 +155,8 @@ export default function Home() {
               outerRadius={100}
               labelLine
               label={renderCustomizedLabel}
+              isAnimationActive={true}
+              animationDuration={300}
             >
               {browserData.map((entry, index) => (
                 <Cell key={`cell-browser-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -164,6 +177,8 @@ export default function Home() {
               outerRadius={100}
               labelLine
               label={renderCustomizedLabel}
+              isAnimationActive={true}
+              animationDuration={300}
             >
               {osData.map((entry, index) => (
                 <Cell key={`cell-os-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -184,6 +199,8 @@ export default function Home() {
               outerRadius={100}
               labelLine
               label={renderCustomizedLabel}
+              isAnimationActive={true}
+              animationDuration={300}
             >
               {deviceData.map((entry, index) => (
                 <Cell key={`cell-device-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -194,28 +211,44 @@ export default function Home() {
       </div>
       <div className="charts-row">
         <div className="chart-box">
+          <h3>Engine Usage Distribution</h3>
+          <PieChart width={360} height={360}>
+            <Tooltip />
+            <Pie
+              data={engineData}
+              dataKey="value"
+              nameKey="name"
+              cx="50%"
+              cy="50%"
+              outerRadius={100}
+              labelLine
+              label={renderCustomizedLabel}
+              isAnimationActive={true}
+              animationDuration={300}
+            >
+              {engineData.map((entry, index) => (
+                <Cell key={`cell-engine-${index}`} fill={COLORS[index % COLORS.length]} />
+              ))}
+            </Pie>
+          </PieChart>
+        </div>
+        <div className="chart-box bar-chart">
           <h3>Clicks per Element</h3>
-          <BarChart width={620} height={330} data={clickData} layout="vertical">
+          <BarChart width={360} height={360} data={clickData} layout="vertical">
             <XAxis type="number" />
             <YAxis type="category" dataKey="name" width={100} />
             <Tooltip />
             <Bar dataKey="clicks" fill="#8884d8" />
           </BarChart>
         </div>
-        <div className="chart-box">
-          <h3>Products Information</h3>
-          <FunnelChart width={460} height={380}>
+        <div className="chart-box bar-chart">
+          <h3>Event Types Distribution</h3>
+          <BarChart width={360} height={360} data={eventTypeData} layout="vertical">
+            <XAxis type="number" />
+            <YAxis type="category" dataKey="name" width={150} />
             <Tooltip />
-            <Funnel dataKey="value" data={funnelData} isAnimationActive>
-              <LabelList
-                position="right"
-                fill="#000"
-                stroke="none"
-                dataKey="name"
-                style={{ fontSize: 14 }}
-              />
-            </Funnel>
-          </FunnelChart>
+            <Bar dataKey="count" fill="#82ca9d" />
+          </BarChart>
         </div>
       </div>
     </div>
