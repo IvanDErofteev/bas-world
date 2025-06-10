@@ -148,35 +148,6 @@ const ViewsPage = () => {
         };
     }, [viewType, selectedTimeValue]);
 
-    const formatChartData = (type) =>
-        weeksInMonth.map(({ week, year, start, end }) => ({
-            displayLabel: `W${week}`,
-            tooltipLabel: `W${week} (${start.toLocaleDateString()} - ${end.toLocaleDateString()})`,
-            clicks: clickData[type]?.[`${year}-W${week}`] || 0
-        }));
-
-    const formatYearlyChartData = (type) => {
-        const monthly = new Array(12).fill(0);
-        Object.entries(clickData[type] || {}).forEach(([key, value]) => {
-            const match = key.match(/^(\d+)-W(\d+)$/);
-            if (!match) return;
-            const [_, yearStr, weekStr] = match;
-            if (yearStr !== selectedTimeValue) return;
-
-            const weekNumber = parseInt(weekStr);
-            const jan1 = new Date(`${yearStr}-01-01`);
-            const date = new Date(jan1.setDate(jan1.getDate() + (weekNumber - 1) * 7));
-            const monthIndex = date.getMonth();
-            monthly[monthIndex] += value;
-        });
-
-        return monthly.map((clicks, i) => ({
-            displayLabel: shortMonths[i],
-            tooltipLabel: `${shortMonths[i]} ${selectedTimeValue}`,
-            clicks
-        }));
-    };
-
     const flatHeatmap = heatmap.flat();
     const min = Math.min(...flatHeatmap);
     const max = Math.max(...flatHeatmap);
@@ -218,22 +189,51 @@ const ViewsPage = () => {
             </div>
 
             <div className="grid-container">
-                {['tractor', 'truck', 'machinery'].map((type, idx) => (
-                    <div key={type} className="card chart-card">
-                        <ResponsiveContainer width="100%" height="85%">
-                            <LineChart data={
-                                viewType === 'Monthly' ? formatChartData(type) : formatYearlyChartData(type)
-                            }>
-                                <CartesianGrid strokeDasharray="3 3" />
-                                <XAxis dataKey="displayLabel" />
-                                <YAxis />
-                                <Tooltip labelFormatter={(value, payload) => payload?.[0]?.payload.tooltipLabel || value} />
-                                <Line type="monotone" dataKey="clicks" stroke={barColors[idx]} strokeWidth={2} />
-                            </LineChart>
-                        </ResponsiveContainer>
-                        <div className="chart-label">{type.charAt(0).toUpperCase() + type.slice(1)} Clicks</div>
-                    </div>
-                ))}
+                <div className="card chart-card combined-line-chart">
+                    <ResponsiveContainer width="100%" height="85%">
+                        <LineChart data={
+                            viewType === 'Monthly'
+                                ? weeksInMonth.map(({ week, year, start, end }) => ({
+                                    displayLabel: `W${week}`,
+                                    tooltipLabel: `W${week} (${start.toLocaleDateString()} - ${end.toLocaleDateString()})`,
+                                    tractor: clickData['tractor']?.[`${year}-W${week}`] || 0,
+                                    truck: clickData['truck']?.[`${year}-W${week}`] || 0,
+                                    machinery: clickData['machinery']?.[`${year}-W${week}`] || 0
+                                }))
+                                : Array.from({ length: 12 }).map((_, i) => {
+                                    const label = shortMonths[i];
+                                    const year = selectedTimeValue;
+                                    const getSum = (type) => {
+                                        return Object.entries(clickData[type] || {}).reduce((acc, [key, val]) => {
+                                            const match = key.match(/^(\d+)-W(\d+)$/);
+                                            if (!match) return acc;
+                                            const [_, y, w] = match;
+                                            if (y !== year) return acc;
+                                            const d = new Date(`${y}-01-01`);
+                                            const weekStart = new Date(d.setDate(d.getDate() + (parseInt(w) - 1) * 7));
+                                            return weekStart.getMonth() === i ? acc + val : acc;
+                                        }, 0);
+                                    };
+                                    return {
+                                        displayLabel: label,
+                                        tooltipLabel: `${label} ${year}`,
+                                        tractor: getSum('tractor'),
+                                        truck: getSum('truck'),
+                                        machinery: getSum('machinery'),
+                                    };
+                                })
+                        }>
+                            <CartesianGrid strokeDasharray="3 3" />
+                            <XAxis dataKey="displayLabel" />
+                            <YAxis />
+                            <Tooltip labelFormatter={(value, payload) => payload?.[0]?.payload.tooltipLabel || value} />
+                            <Line type="monotone" dataKey="tractor" stroke={barColors[0]} strokeWidth={2} name="Tractor Clicks" />
+                            <Line type="monotone" dataKey="truck" stroke={barColors[1]} strokeWidth={2} name="Truck Clicks" />
+                            <Line type="monotone" dataKey="machinery" stroke={barColors[2]} strokeWidth={2} name="Machinery Clicks" />
+                        </LineChart>
+                    </ResponsiveContainer>
+                    <div className="chart-label">Combined Clicks</div>
+                </div>
 
                 <div className="card chart-card equal-height">
                     <ResponsiveContainer width="100%" height="100%">
