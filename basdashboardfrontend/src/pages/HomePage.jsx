@@ -212,25 +212,25 @@ export default function Home() {
       <div className="charts-row">
         <div className="chart-box">
           <h3>Engine Usage Distribution</h3>
-          <PieChart width={360} height={360}>
-            <Tooltip />
-            <Pie
+          <BarChart
+              width={360}
+              height={360}
               data={engineData}
-              dataKey="value"
-              nameKey="name"
-              cx="50%"
-              cy="50%"
-              outerRadius={100}
-              labelLine
-              label={renderCustomizedLabel}
-              isAnimationActive={true}
-              animationDuration={300}
+              margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+          >
+            <Tooltip />
+            <XAxis dataKey="name" />
+            <YAxis />
+            <Bar
+                dataKey="value"
+                isAnimationActive={true}
+                animationDuration={300}
             >
               {engineData.map((entry, index) => (
-                <Cell key={`cell-engine-${index}`} fill={COLORS[index % COLORS.length]} />
+                  <Cell key={`cell-engine-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
-            </Pie>
-          </PieChart>
+            </Bar>
+          </BarChart>
         </div>
         <div className="chart-box bar-chart">
           <h3>Clicks per Element</h3>
