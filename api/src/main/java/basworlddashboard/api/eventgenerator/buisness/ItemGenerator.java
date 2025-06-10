@@ -17,8 +17,6 @@ public class ItemGenerator {
         List<Item> items = new ArrayList<>();
         for(int i = 0; i < numberItems; i++){
             Item item = Item.builder()
-                    .item_id((long) i+1)
-                    .event_id((long)(Math.random() * numberEvents + 1))
                     .name(getRandomName())
                     .brand(getRandomBrand())
                     .affiliation(StringGenerator.generateString((int)(Math.random() * 55+6)))

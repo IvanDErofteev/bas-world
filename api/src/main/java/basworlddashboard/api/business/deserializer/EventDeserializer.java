@@ -193,7 +193,6 @@ public class EventDeserializer {
     public List<BrowserEntity> convertBrowserEntities() {
         return dtos.getBrowsers().stream()
                 .map(dto -> BrowserEntity.builder()
-                        .browser_id(dto.getBrowser_id())
                         .name(dto.getName())
                         .version(dto.getVersion())
                         .viewport_width(dto.getViewport_width())
@@ -209,7 +208,6 @@ public class EventDeserializer {
     public List<DeviceEntity> convertDeviceEntities() {
         return dtos.getDevices().stream()
                 .map(dto -> DeviceEntity.builder()
-                        .device_id(dto.getDevice_id())
                         .type(dto.getType())
                         .vendor(dto.getVendor())
                         .model(dto.getModel())
@@ -222,7 +220,6 @@ public class EventDeserializer {
     public List<EngineEntity> convertEngineEntities() {
         return dtos.getEngines().stream()
                 .map(dto -> EngineEntity.builder()
-                        .engine_id(dto.getEngine_id())
                         .name(dto.getName())
                         .version(dto.getVersion())
                         .build())
@@ -232,7 +229,6 @@ public class EventDeserializer {
     public List<EventEntity> convertEventEntities(Map<Long, SessionEntity> sessionMap, Map<Long, PageEntity> pageMap) {
         return dtos.getEvents().stream()
                 .map(dto -> EventEntity.builder()
-                        .event_id(dto.getEvent_id())
                         .event_name(dto.getEvent_name())
                         .event_type(dto.getEvent_type())
                         .event_subtype(dto.getEvent_subtype())
@@ -247,7 +243,6 @@ public class EventDeserializer {
     public List<GeolocationEntity> convertGeolocationEntities() {
         return dtos.getGeolocations().stream()
                 .map(dto -> GeolocationEntity.builder()
-                        .geolocation_id(dto.getGeolocation_id())
                         .latitude(dto.getLatitude())
                         .longitude(dto.getLongitude())
                         .country(dto.getCountry())
@@ -260,7 +255,6 @@ public class EventDeserializer {
     public List<ItemEntity> convertItemEntities(Map<Long, EventEntity> eventMap) {
         return dtos.getItems().stream()
                 .map(dto -> ItemEntity.builder()
-                        .item_id(dto.getItem_id())
                         .name(dto.getName())
                         .brand(dto.getBrand())
                         .affiliation(dto.getAffiliation())
@@ -272,7 +266,6 @@ public class EventDeserializer {
                         .index(dto.getIndex())
                         .price(dto.getPrice())
                         .quantity(dto.getQuantity())
-                        .event(eventMap.get(dto.getEvent_id()))
                         .build())
                 .toList();
     }
@@ -280,7 +273,6 @@ public class EventDeserializer {
     public List<OperatingSystemEntity> convertOperatingSystemEntities() {
         return dtos.getOperatingSystems().stream()
                 .map(dto -> OperatingSystemEntity.builder()
-                        .os_id(dto.getOs_id())
                         .name(dto.getName())
                         .version(dto.getVersion())
                         .build())
@@ -290,7 +282,6 @@ public class EventDeserializer {
     public List<PageEntity> convertPageEntities() {
         return dtos.getPages().stream()
                 .map(dto -> PageEntity.builder()
-                        .page_id(dto.getPage_id())
                         .title(dto.getTitle())
                         .url(dto.getUrl())
                         .canonical_url(dto.getCanonical_url())
@@ -309,7 +300,6 @@ public class EventDeserializer {
     ) {
         return dtos.getSessions().stream()
                 .map(dto -> SessionEntity.builder()
-                        .session_id(dto.getSession_id())
                         .browser(browserMap.get(dto.getBrowser_id()))
                         .user(userMap.get(dto.getUser_id()))
                         .operating_system(osMap.get(dto.getOs_id()))
@@ -333,7 +323,6 @@ public class EventDeserializer {
     public List<UserEntity> convertUserEntities() {
         return dtos.getUsers().stream()
                 .map(dto -> UserEntity.builder()
-                        .user_id(dto.getUser_id())
                         .user_email(dto.getUser_email())
                         .person_id(dto.getPerson_id())
                         .person_email(dto.getPerson_email())

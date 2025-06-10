@@ -46,7 +46,14 @@
     box-shadow: 0 0 0 2px rgba(34, 139, 34, 0.2);
 }
 
-.generate-button {
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.generate-button, .delete-button {
+    flex: 1;
     background-color: forestgreen;
     color: white;
     border: none;
@@ -55,8 +62,10 @@
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s, transform 0.2s;
-    margin-top: 1rem;
-    width: 100%;
+}
+
+.delete-button {
+    background-color: #f44336;
 }
 
 .generate-button:hover {
@@ -64,7 +73,45 @@
     transform: translateY(-2px);
 }
 
-.generate-button:active {
+.delete-button:hover {
+    background-color: #d3392e;
+    transform: translateY(-2px);
+}
+
+.generate-button:active, .delete-button:active {
+    transform: translateY(0);
+}
+
+.continuous-controls {
+    margin-bottom: 1.5rem;
+}
+
+.continuous-button {
+    width: 100%;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-size: 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.continuous-button:hover {
+    background-color: #1976D2;
+    transform: translateY(-2px);
+}
+
+.continuous-button.stop {
+    background-color: #FF9800;
+}
+
+.continuous-button.stop:hover {
+    background-color: #F57C00;
+}
+
+.continuous-button:active {
     transform: translateY(0);
 }
 
@@ -92,15 +139,15 @@
 }
 
 .status-realtime {
-  margin-top: 12px;
-  color: #0b7285;
-  font-weight: bold;
-  animation: fadeInOut 5s ease-in-out;
+    margin-top: 12px;
+    color: #0b7285;
+    font-weight: bold;
+    animation: fadeInOut 5s ease-in-out;
 }
 
 @keyframes fadeInOut {
-  0% { opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { opacity: 0; }
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; }
 }

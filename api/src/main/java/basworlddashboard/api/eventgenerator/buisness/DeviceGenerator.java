@@ -15,7 +15,6 @@ public class DeviceGenerator {
         List<String> deviceNames = new ArrayList<>(Arrays.asList("Computer", "Phone", "Tablet"));
         for(int i = 0; i < numberDevices; i++) {
             Device device = Device.builder()
-                    .device_id((long) i+1)
                     .type(deviceNames.get((int)(Math.random()*deviceNames.size())))
                     .vendor(StringGenerator.generateString((int)(Math.random() * 25+4)))
                     .model(StringGenerator.generateString((int)(Math.random() * 30+4)))

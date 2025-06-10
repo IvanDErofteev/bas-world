@@ -11,14 +11,13 @@ import java.util.Random;
 @Service
 public class EventGenerator {
 
-    private static final List<String> EVENT_TYPES = List.of("click", "buy_request", "product_selected");
+    private static final List<String> EVENT_TYPES = List.of("page_visit", "view_item_list", "select_item", "sort", "element_interaction");
     private final Random random = new Random();
 
     public List<Event> generateEvent(long numberEvents, long numberSessions, long numberUsers, long numberPages) {
         List<Event> events = new ArrayList<>();
         for (int i = 0; i < numberEvents; i++) {
             Event event = Event.builder()
-                    .event_id((long) i + 1)
                     .session_id((long) (Math.random() * numberSessions + 1))
                     .user_id((long) (Math.random() * numberUsers + 1))
                     .page_id((long) (Math.random() * numberPages + 1))
@@ -32,13 +31,18 @@ public class EventGenerator {
         return events;
     }
     private String getRandomEventType() {
-        double r = Math.random(); //value between 0.0 and 1.0
-        if (r < 0.6) {
-            return "click";
-        } else if (r < 0.9) {
-            return "product_selected";
-        } else {
-            return "buy_request";
+        double r = random.nextDouble(); // value between 0.0 and 1.0
+        
+        if (r < 0.4) {  // 40% chance
+            return "page_visit";
+        } else if (r < 0.7) {  // 30% chance
+            return "view_item_list";
+        } else if (r < 0.85) {  // 15% chance
+            return "select_item";
+        } else if (r < 0.95) {  // 10% chance
+            return "sort";
+        } else {  // 5% chance
+            return "element_interaction";
         }
     }
 

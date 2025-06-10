@@ -49,7 +49,7 @@ public class GeneratorService {
         generatedEvents.add(deviceGenerator.generateDevices(numberDevices,numberSessions));
         generatedEvents.add(engineGenerator.generateEngine(numberEngines,numberSessions));
         generatedEvents.add(eventGenerator.generateEvent(numberEvents,numberSessions,numberUsers,numberPages));
-        generatedEvents.add(geolocationGenerator.generateGeolocation(numberGeolocations,numberSessions));
+        // generatedEvents.add(geolocationGenerator.generateGeolocation(numberGeolocations,numberSessions));
         generatedEvents.add(itemGenerator.generateItem(numberItems,numberEvents));
         generatedEvents.add(operatingSystemGenerator.generateOperatingSystem(numberOSs,numberSessions));
         generatedEvents.add(pageGenerator.generatePage(numberPages));

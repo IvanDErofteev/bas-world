@@ -20,8 +20,8 @@ const xLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const yLabels = ['0-3', '3-6', '6-9', '9-12', '12-15', '15-18', '18-21', '21-24'];
 
 const ViewsPage = () => {
-    const [viewType, setViewType] = useState('Monthly');
-    const [selectedTimeValue, setSelectedTimeValue] = useState('March');
+    const [viewType, setViewType] = useState('Yearly');
+    const [selectedTimeValue, setSelectedTimeValue] = useState('2025');
     const [events, setEvents] = useState([]);
     const [clickData, setClickData] = useState({});
     const [topViews, setTopViews] = useState([]);
@@ -87,7 +87,7 @@ const ViewsPage = () => {
             const key = `${year}-W${week}`;
 
             event.items.forEach(item => {
-                const type = item.name?.toLowerCase();
+                const type = item.category2?.toLowerCase();
                 if (!type) return;
                 clicks[type] ??= {};
                 clicks[type][key] = (clicks[type][key] || 0) + 1;

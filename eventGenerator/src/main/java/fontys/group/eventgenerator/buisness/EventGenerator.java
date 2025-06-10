@@ -4,13 +4,14 @@ import fontys.group.eventgenerator.domain.Event;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class EventGenerator {
 
     public List<Event> generateEvent(long numberEvents, long numberSessions, long numberUsers, long numberPages) {
         List<Event> events = new ArrayList<>();
-        List<String> eventTypes = Arrays.asList("BuyRequest","ProductView","ProductView","ProductView","ProductView","ProductView","ProductView","ProductView","PageView","PageView","PageView","PageView","PageView","ButtonClick","ButtonClick","ButtonClick","ButtonClick","ButtonClick","ButtonClick","LoginAttempt", "LoginSuccess","FilterApplied", "SortChanged")
+        List<String> eventTypes = Arrays.asList("BuyRequest","ProductView","ProductView","ProductView","ProductView","ProductView","ProductView","ProductView","PageView","PageView","PageView","PageView","PageView","ButtonClick","ButtonClick","ButtonClick","ButtonClick","ButtonClick","ButtonClick","LoginAttempt", "LoginSuccess","FilterApplied", "SortChanged");
         for(int i = 0; i < numberEvents; i++) {
             Event  event = Event.builder()
                     .event_id((long) i+1)
@@ -18,7 +19,7 @@ public class EventGenerator {
                     .user_id((long)(Math.random() * numberUsers + 1))
                     .page_id((long)(Math.random() * numberPages + 1))
                     .event_name(StringGenerator.generateString((int)(Math.random() * 22+4)))
-                    .event_type(eventTypes.get((long)(Math.random() * eventTypes.size())))
+                    .event_type(eventTypes.get((int)(Math.random() * eventTypes.size())))
                     .event_subtype(StringGenerator.generateString((int)(Math.random() * 22+4)))
                     .timestamp(generateTimestamp())
                     .build();

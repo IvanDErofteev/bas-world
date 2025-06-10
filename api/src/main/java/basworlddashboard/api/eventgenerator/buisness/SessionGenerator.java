@@ -12,7 +12,6 @@ public class SessionGenerator {
         List<Session> sessions = new ArrayList<>();
         for(int i = 0; i < numberSessions; i++){
             Session session = Session.builder()
-                    .session_id((long) i+1)
                     .browser_id((long)(Math.random() * numberBrowsers + 1))
                     .user_id((long)(Math.random() * numberUsers + 1))
                     .os_id((long)(Math.random() * numberOSs + 1))

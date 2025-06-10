@@ -25,4 +25,12 @@ html, body {
     overflow-y: auto;
 }
 
+.hide-cursor {
+    cursor: none;
+}
+
+.hide-cursor .slideshow-exit-button {
+    cursor: auto;
+}
+
 
