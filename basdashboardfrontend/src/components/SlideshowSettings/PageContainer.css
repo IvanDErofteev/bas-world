@@ -1,0 +1,14 @@
+.page-container {
+  transition: opacity 0.4s ease;
+  opacity: 1;
+}
+
+/* Cuando isAnimating=true, agregamos fade-out (opacity: 0) antes de cambiar la ruta */
+.fade-out {
+  opacity: 0;
+}
+
+/* Cuando isAnimating=false después de navegar, volvemos a fade-in (opacity: 1) */
+.fade-in {
+  opacity: 1;
+}

@@ -82,16 +82,10 @@
 }
 
 .heatmap-card {
-  grid-column: span 2;
   height: 500px;
-  padding: 10px;
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
+  padding: 20px;
   align-items: center;
-  overflow-x: auto;
+  justify-content: center;
 }
 
 .heatmap-fixed-wrapper .cell:hover {

@@ -12,6 +12,7 @@ import RealTimeEventsPage from "./pages/RealTimeEventsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import GenerateEventsPage from "./pages/GenerateEventsPage.jsx";
 import SlideshowExit from './components/SlideshowExit/SlideshowExit';
+import SlideshowProgressBar from './components/SlideshowSettings/SlideshowProgressBar';
 
 const AppContent = () => {
     const { handleMouseMove, isSlideshowActive, isCursorMoving } = useSlideshow();
@@ -36,9 +37,11 @@ const AppContent = () => {
                 </div>
                 <SlideshowExit />
             </div>
+            {isSlideshowActive && <SlideshowProgressBar />}
         </div>
     );
 };
+
 
 const App = () => {
     return (

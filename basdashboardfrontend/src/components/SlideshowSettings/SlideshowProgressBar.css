@@ -1,0 +1,31 @@
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px; /* más alta */
+    background-color: rgba(255, 255, 255, 0.3);
+    z-index: 2000;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 100%;
+    background-color: #4CAF50;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation-name: fillBar;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    /* Puedes agregar sombra o gradiente si quieres */
+}
+
+@keyframes fillBar {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}

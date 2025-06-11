@@ -105,7 +105,8 @@ export const SlideshowProvider = ({ children }) => {
                 setTimerDuration,
                 toggleSlideshow,
                 handleMouseMove,
-                isScrolledDown
+                isScrolledDown,
+                currentPageIndex
             }}
         >
             {children}
