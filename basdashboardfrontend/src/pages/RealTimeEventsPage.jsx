@@ -4,6 +4,7 @@ import {
     getCoreRowModel,
     flexRender,
     createColumnHelper,
+    getPaginationRowModel
 } from "@tanstack/react-table";
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
@@ -32,6 +33,11 @@ const RealTimeEvents = () => {
     const [loading, setLoading] = useState(true);
 
     const client = useRef(null);
+
+    const [pagination, setPagination] = useState({
+        pageIndex: 0,
+        pageSize: 20,
+    });
 
     // Función para mapear los eventos tal como haces en el fetch
     const mapEvents = (events) =>
@@ -97,6 +103,11 @@ const RealTimeEvents = () => {
         data,
         columns,
         getCoreRowModel: getCoreRowModel(),
+        getPaginationRowModel: getPaginationRowModel(),
+        onPaginationChange: setPagination,
+        state: {
+            pagination,
+        },
     });
 
     if (loading) {
@@ -138,8 +149,60 @@ const RealTimeEvents = () => {
                     ))}
                 </tbody>
             </table>
+            <div className="pagination-container">
+                <div className="pagination-info">
+                    <span>
+                        Page {table.getState().pagination.pageIndex + 1} of{' '}
+                        {table.getPageCount()}
+                    </span>
+                    <span>
+                        | Go to page:{' '}
+                        <input
+                            type="number"
+                            defaultValue={table.getState().pagination.pageIndex + 1}
+                            onChange={e => {
+                                const page = e.target.value ? Number(e.target.value) - 1 : 0
+                                table.setPageIndex(page)
+                            }}
+                            className="pagination-input"
+                        />
+                    </span>
+                </div>
+
+                <div className="pagination-buttons">
+                    <button
+                        onClick={() => table.setPageIndex(0)}
+                        disabled={!table.getCanPreviousPage()}
+                        className="pagination-btn"
+                    >
+                        {'<<'}
+                    </button>
+                    <button
+                        onClick={() => table.previousPage()}
+                        disabled={!table.getCanPreviousPage()}
+                        className="pagination-btn"
+                    >
+                        {'<'}
+                    </button>
+                    <button
+                        onClick={() => table.nextPage()}
+                        disabled={!table.getCanNextPage()}
+                        className="pagination-btn"
+                    >
+                        {'>'}
+                    </button>
+                    <button
+                        onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+                        disabled={!table.getCanNextPage()}
+                        className="pagination-btn"
+                    >
+                        {'>>'}
+                    </button>
+                </div>
+            </div>
         </div>
     );
 };
+
 
 export default RealTimeEvents;
