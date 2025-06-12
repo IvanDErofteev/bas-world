@@ -171,7 +171,7 @@ const ViewsPage = () => {
                         onChange={e => setSelectedTimeValue(e.target.value)}
                     >
                         {(viewType === 'Monthly' ? months : availableYears)
-                            .map(val => <option key={val}>{val}</option>)}
+                            .map(val => <option key={val} value={val}>{val}</option>)}
                     </select>
                     <select
                         className="month-select"
@@ -182,8 +182,8 @@ const ViewsPage = () => {
                             setSelectedTimeValue(newView === 'Monthly' ? 'March' : '2025');
                         }}
                     >
-                        <option>Monthly</option>
-                        <option>Yearly</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Yearly">Yearly</option>
                     </select>
                 </div>
             </div>
@@ -222,25 +222,73 @@ const ViewsPage = () => {
                                         machinery: getSum('machinery'),
                                     };
                                 })
-                        }>
+                        } margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
                             <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis dataKey="displayLabel" />
-                            <YAxis />
-                            <Tooltip labelFormatter={(value, payload) => payload?.[0]?.payload.tooltipLabel || value} />
-                            <Line type="monotone" dataKey="tractor" stroke={barColors[0]} strokeWidth={2} name="Tractor Clicks" />
-                            <Line type="monotone" dataKey="truck" stroke={barColors[1]} strokeWidth={2} name="Truck Clicks" />
-                            <Line type="monotone" dataKey="machinery" stroke={barColors[2]} strokeWidth={2} name="Machinery Clicks" />
+                            <XAxis
+                                dataKey="displayLabel"
+                                fontSize={12}
+                                tick={{ fontSize: 12 }}
+                            />
+                            <YAxis
+                                fontSize={12}
+                                tick={{ fontSize: 12 }}
+                            />
+                            <Tooltip
+                                labelFormatter={(value, payload) => payload?.[0]?.payload.tooltipLabel || value}
+                                contentStyle={{ fontSize: '12px' }}
+                            />
+                            <Line
+                                type="monotone"
+                                dataKey="tractor"
+                                stroke={barColors[0]}
+                                strokeWidth={2}
+                                name="Tractor Clicks"
+                                dot={{ r: 4 }}
+                            />
+                            <Line
+                                type="monotone"
+                                dataKey="truck"
+                                stroke={barColors[1]}
+                                strokeWidth={2}
+                                name="Truck Clicks"
+                                dot={{ r: 4 }}
+                            />
+                            <Line
+                                type="monotone"
+                                dataKey="machinery"
+                                stroke={barColors[2]}
+                                strokeWidth={2}
+                                name="Machinery Clicks"
+                                dot={{ r: 4 }}
+                            />
                         </LineChart>
                     </ResponsiveContainer>
                     <div className="chart-label">Combined Clicks</div>
                 </div>
 
                 <div className="card chart-card equal-height">
-                    <ResponsiveContainer width="100%" height="100%">
-                        <BarChart layout="vertical" data={topViews} margin={{ right: 20 }}>
-                            <XAxis type="number" />
-                            <YAxis type="category" dataKey="name" width={100} />
-                            <Tooltip formatter={(value) => [`${value}`, 'Views']} />
+                    <ResponsiveContainer width="100%" height="85%">
+                        <BarChart
+                            layout="vertical"
+                            data={topViews}
+                            margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
+                        >
+                            <XAxis
+                                type="number"
+                                fontSize={12}
+                                tick={{ fontSize: 12 }}
+                            />
+                            <YAxis
+                                type="category"
+                                dataKey="name"
+                                width={80}
+                                fontSize={11}
+                                tick={{ fontSize: 11 }}
+                            />
+                            <Tooltip
+                                formatter={(value) => [`${value}`, 'Views']}
+                                contentStyle={{ fontSize: '12px' }}
+                            />
                             <Bar dataKey="views">
                                 {topViews.map((entry, i) => (
                                     <Cell key={entry.name} fill={barColors[i % barColors.length]} />
@@ -261,14 +309,15 @@ const ViewsPage = () => {
                                 squares
                                 yLabelWidth={50}
                                 data={heatmap}
-                                height={50}
+                                height={45}
                                 cellStyle={(bg, val) => ({
                                     background: getColor(val),
                                     color: val > max * 0.6 ? '#fff' : '#000',
                                     fontWeight: 'bold',
-                                    fontSize: '13px',
+                                    fontSize: '11px',
                                     border: '1px solid #ccc',
                                     textAlign: 'center',
+                                    transition: 'all 0.2s ease'
                                 })}
                                 cellRender={(val) => val}
                             />

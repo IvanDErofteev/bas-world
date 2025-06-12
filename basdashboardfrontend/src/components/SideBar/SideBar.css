@@ -3,7 +3,7 @@
     flex-direction: column;
     background-color: forestgreen;
     width: 250px;
-    height: 1200px;
+    height: 100vh;
     box-sizing: border-box;
     border-right: 2px solid #006400;
     flex-shrink: 0; 

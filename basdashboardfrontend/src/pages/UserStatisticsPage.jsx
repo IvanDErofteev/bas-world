@@ -12,7 +12,7 @@ const UserStatisticsPage = () => {
     const heatLayerRef = useRef(null);
     const clientRef = useRef(null);
 
-    // Función para extraer y preparar los datos para heatmap desde los eventos
+    // Function to extract and prepare heatmap data from events
     const prepareHeatData = (events) => {
         const rawLocations = events
             .map(event => {
@@ -27,17 +27,17 @@ const UserStatisticsPage = () => {
             })
             .filter(Boolean);
 
-        // La capa heat espera un array de [lat, lng, intensity], aquí uso 1 para intensidad fija
+        // Heat layer expects array of [lat, lng, intensity], using 1 for fixed intensity
         return rawLocations.map(([lat, lng]) => [lat, lng, 1]);
     };
 
-    // Función para actualizar heatmap con nuevos datos
+    // Function to update heatmap with new data
     const updateHeatmap = (events) => {
         const heatData = prepareHeatData(events);
 
         if (!mapRef.current) return;
 
-        // Si heatLayer existe, quitarla primero
+        // If heatLayer exists, update it, otherwise create new one
         if (heatLayerRef.current) {
             heatLayerRef.current.setLatLngs(heatData);
         } else {
@@ -59,16 +59,23 @@ const UserStatisticsPage = () => {
     };
 
     useEffect(() => {
-        // Inicializar mapa solo una vez
+        // Initialize map only once
         if (!mapRef.current) {
             mapRef.current = L.map('map').setView([54, 15], 4);
 
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; OpenStreetMap contributors'
             }).addTo(mapRef.current);
+
+            // Make map responsive
+            setTimeout(() => {
+                if (mapRef.current) {
+                    mapRef.current.invalidateSize();
+                }
+            }, 100);
         }
 
-        // Cargar datos iniciales
+        // Load initial data
         getAllEvents()
             .then(res => {
                 updateHeatmap(res.data);
@@ -77,7 +84,7 @@ const UserStatisticsPage = () => {
                 console.error("Error loading events:", err);
             });
 
-        // Conectar WebSocket
+        // Connect WebSocket
         clientRef.current = new Client({
             webSocketFactory: () => new SockJS('http://localhost:8080/ws'),
             reconnectDelay: 5000,
@@ -97,8 +104,20 @@ const UserStatisticsPage = () => {
 
         clientRef.current.activate();
 
-        // Cleanup al desmontar
+        // Handle window resize for map responsiveness
+        const handleResize = () => {
+            if (mapRef.current) {
+                setTimeout(() => {
+                    mapRef.current.invalidateSize();
+                }, 100);
+            }
+        };
+
+        window.addEventListener('resize', handleResize);
+
+        // Cleanup on unmount
         return () => {
+            window.removeEventListener('resize', handleResize);
             if (clientRef.current) {
                 clientRef.current.deactivate();
             }
@@ -111,9 +130,11 @@ const UserStatisticsPage = () => {
     }, []);
 
     return (
-        <div>
-            <h2>Heatmap of User Locations</h2>
-            <div id="map" style={{ height: '650px' }}></div>
+        <div className="user-statistics-page">
+            <h2>User Location Heatmap</h2>
+            <div className="map-container">
+                <div id="map"></div>
+            </div>
         </div>
     );
 };

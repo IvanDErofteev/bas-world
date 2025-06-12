@@ -13,19 +13,68 @@ import { getAllEvents } from "../apis/EventAPI";
 
 const columnHelper = createColumnHelper();
 
+// Responsive column configuration
 const columns = [
-    columnHelper.accessor("event_id", { header: "ID" }),
-    columnHelper.accessor("userName", { header: "User Name" }),
-    columnHelper.accessor("location", { header: "Location" }),
-    columnHelper.accessor("browser", { header: "Browser" }),
-    columnHelper.accessor("os", { header: "OS" }),
-    columnHelper.accessor("date", { header: "Date" }),
-    columnHelper.accessor("hour", { header: "Hour" }),
-    columnHelper.accessor("item", { header: "Item" }),
-    columnHelper.accessor("pageId", { header: "Page Id" }),
-    columnHelper.accessor("brand", { header: "Brand" }),
-    columnHelper.accessor("eventType", { header: "Event Triggered" }),
-    columnHelper.accessor("device", { header: "Device" }),
+    columnHelper.accessor("event_id", {
+        header: "ID",
+        size: 80,
+        minSize: 60
+    }),
+    columnHelper.accessor("userName", {
+        header: "User",
+        size: 150,
+        minSize: 100
+    }),
+    columnHelper.accessor("location", {
+        header: "Location",
+        size: 100,
+        minSize: 80
+    }),
+    columnHelper.accessor("browser", {
+        header: "Browser",
+        size: 100,
+        minSize: 80
+    }),
+    columnHelper.accessor("os", {
+        header: "OS",
+        size: 100,
+        minSize: 70
+    }),
+    columnHelper.accessor("date", {
+        header: "Date",
+        size: 100,
+        minSize: 90
+    }),
+    columnHelper.accessor("hour", {
+        header: "Time",
+        size: 100,
+        minSize: 80
+    }),
+    columnHelper.accessor("item", {
+        header: "Item",
+        size: 120,
+        minSize: 100
+    }),
+    columnHelper.accessor("pageId", {
+        header: "Page",
+        size: 80,
+        minSize: 60
+    }),
+    columnHelper.accessor("brand", {
+        header: "Brand",
+        size: 100,
+        minSize: 80
+    }),
+    columnHelper.accessor("eventType", {
+        header: "Event",
+        size: 120,
+        minSize: 100
+    }),
+    columnHelper.accessor("device", {
+        header: "Device",
+        size: 100,
+        minSize: 80
+    }),
 ];
 
 const RealTimeEvents = () => {
@@ -39,7 +88,7 @@ const RealTimeEvents = () => {
         pageSize: 20,
     });
 
-    // Función para mapear los eventos tal como haces en el fetch
+    // Function to map events
     const mapEvents = (events) =>
         events.map((event) => ({
             event_id: event.event_id,
@@ -47,8 +96,15 @@ const RealTimeEvents = () => {
             location: event.session?.geolocation?.country || "N/A",
             browser: event.session?.browser?.name || "N/A",
             os: event.session?.operating_system?.name || "N/A",
-            date: new Date(event.timestamp).toLocaleDateString(),
-            hour: new Date(event.timestamp).toLocaleTimeString(),
+            date: new Date(event.timestamp).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric'
+            }),
+            hour: new Date(event.timestamp).toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            }),
             pageId: event.page?.page_id || "N/A",
             eventType: event.event_type || "N/A",
             device: event.session?.device?.type || "N/A",
@@ -57,7 +113,7 @@ const RealTimeEvents = () => {
         }));
 
     useEffect(() => {
-        // Fetch inicial para cargar eventos
+        // Initial fetch for loading events
         getAllEvents()
             .then((res) => {
                 setData(mapEvents(res.data));
@@ -67,11 +123,11 @@ const RealTimeEvents = () => {
             })
             .finally(() => setLoading(false));
 
-        // Configurar cliente STOMP sobre SockJS
+        // Configure STOMP client over SockJS
         client.current = new Client({
             webSocketFactory: () => new SockJS("http://localhost:8080/ws"),
             debug: (str) => {
-                // Puedes activar esto para debuguear la conexión
+                // Enable this to debug the connection
                 // console.log(str);
             },
             reconnectDelay: 5000,
@@ -108,17 +164,36 @@ const RealTimeEvents = () => {
         state: {
             pagination,
         },
+        defaultColumn: {
+            minSize: 60,
+            maxSize: 300,
+        },
     });
 
     if (loading) {
-        return <div className="loading">Loading events...</div>;
+        return (
+            <div className="table-container">
+                <div className="loading">
+                    <div className="loading-spinner"></div>
+                    <span>Loading events...</span>
+                </div>
+            </div>
+        );
     }
 
     return (
         <div className="table-container">
             <h2 className="table-heading">Real-time Events</h2>
-            <table className="real-time-table">
-                <thead>
+
+            {/* Status indicator */}
+            <div className="status-indicator">
+                <div className="status-dot"></div>
+                <span>Live updates active</span>
+            </div>
+
+            <div className="table-wrapper">
+                <table className="real-time-table">
+                    <thead>
                     {table.getHeaderGroups().map((headerGroup) => (
                         <tr key={headerGroup.id}>
                             {headerGroup.headers.map((header) => (
@@ -126,15 +201,15 @@ const RealTimeEvents = () => {
                                     {header.isPlaceholder
                                         ? null
                                         : flexRender(
-                                              header.column.columnDef.header,
-                                              header.getContext()
-                                          )}
+                                            header.column.columnDef.header,
+                                            header.getContext()
+                                        )}
                                 </th>
                             ))}
                         </tr>
                     ))}
-                </thead>
-                <tbody>
+                    </thead>
+                    <tbody>
                     {table.getRowModel().rows.map((row) => (
                         <tr key={row.id}>
                             {row.getVisibleCells().map((cell) => (
@@ -147,18 +222,22 @@ const RealTimeEvents = () => {
                             ))}
                         </tr>
                     ))}
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
+
             <div className="pagination-container">
                 <div className="pagination-info">
                     <span>
                         Page {table.getState().pagination.pageIndex + 1} of{' '}
-                        {table.getPageCount()}
+                        {table.getPageCount()} ({data.length} total events)
                     </span>
                     <span>
                         | Go to page:{' '}
                         <input
                             type="number"
+                            min="1"
+                            max={table.getPageCount()}
                             defaultValue={table.getState().pagination.pageIndex + 1}
                             onChange={e => {
                                 const page = e.target.value ? Number(e.target.value) - 1 : 0
@@ -174,6 +253,7 @@ const RealTimeEvents = () => {
                         onClick={() => table.setPageIndex(0)}
                         disabled={!table.getCanPreviousPage()}
                         className="pagination-btn"
+                        title="First page"
                     >
                         {'<<'}
                     </button>
@@ -181,6 +261,7 @@ const RealTimeEvents = () => {
                         onClick={() => table.previousPage()}
                         disabled={!table.getCanPreviousPage()}
                         className="pagination-btn"
+                        title="Previous page"
                     >
                         {'<'}
                     </button>
@@ -188,6 +269,7 @@ const RealTimeEvents = () => {
                         onClick={() => table.nextPage()}
                         disabled={!table.getCanNextPage()}
                         className="pagination-btn"
+                        title="Next page"
                     >
                         {'>'}
                     </button>
@@ -195,6 +277,7 @@ const RealTimeEvents = () => {
                         onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                         disabled={!table.getCanNextPage()}
                         className="pagination-btn"
+                        title="Last page"
                     >
                         {'>>'}
                     </button>
@@ -203,6 +286,5 @@ const RealTimeEvents = () => {
         </div>
     );
 };
-
 
 export default RealTimeEvents;

@@ -1,43 +1,320 @@
 .table-container {
-    padding: 1.5rem;
+    padding: clamp(16px, 3vw, 32px);
     background-color: white;
-    border-radius: 0.75rem;
-    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-    overflow-x: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin: clamp(16px, 3vw, 28px);
+    margin-bottom: clamp(8px, 1vw, 16px);
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    font-size: clamp(16px, 2vw, 20px);
+    color: #6b7280;
+    gap: 16px;
+}
+
+.loading-spinner {
+    width: clamp(32px, 3vw, 40px);
+    height: clamp(32px, 3vw, 40px);
+    border: 3px solid #f3f4f6;
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(16px, 2vw, 20px);
+    font-size: clamp(14px, 1.5vw, 16px);
+    color: #059669;
+}
+
+.status-dot {
+    width: clamp(8px, 1vw, 10px);
+    height: clamp(8px, 1vw, 10px);
+    background-color: #10b981;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
 }
 
 .table-heading {
-    font-size: 1.5rem;
+    font-size: clamp(20px, 4vw, 28px);
     font-weight: 700;
-    margin-bottom: 1.5rem;
+    margin-bottom: clamp(16px, 3vw, 24px);
     color: #1f2937;
+    text-align: center;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .real-time-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.875rem;
+    font-size: clamp(12px, 2vw, 16px);
     color: #374151;
+    min-width: 800px;
 }
 
 .real-time-table th,
 .real-time-table td {
-    padding: 0.75rem 1rem;
+    padding: clamp(8px, 2vw, 16px) clamp(12px, 2vw, 20px);
     border-bottom: 1px solid #e5e7eb;
     text-align: left;
+    white-space: nowrap;
 }
 
-.real-time-table thead {
+.real-time-table th {
     background-color: #f9fafb;
     color: #374151;
     font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 1;
 }
 
 .real-time-table tbody tr:nth-child(even) {
-    background-color: #f3f4f6;
+    background-color: #f8fafc;
 }
 
 .real-time-table tbody tr:hover {
-    background-color: skyblue;
+    background-color: #dbeafe;
     transition: background-color 0.2s ease;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: clamp(16px, 3vw, 24px);
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.pagination-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(12px, 2vw, 16px);
+    color: #6b7280;
+}
+
+.pagination-input {
+    width: 60px;
+    padding: 4px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    text-align: center;
+    font-size: clamp(12px, 1.5vw, 14px);
+}
+
+.pagination-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.pagination-btn {
+    padding: clamp(8px, 1vw, 12px) clamp(12px, 1.5vw, 16px);
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    color: #374151;
+    cursor: pointer;
+    font-size: clamp(12px, 1.5vw, 14px);
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Small Desktop - 1080p and under */
+@media (min-width: 769px) and (max-width: 1080px) {
+    .table-container {
+        padding: 20px;
+        margin: 16px;
+    }
+
+    .table-heading {
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    .real-time-table th,
+    .real-time-table td {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}
+
+/* Medium Desktop - 1080p to 1200px */
+@media (min-width: 1081px) and (max-width: 1200px) {
+    .table-container {
+        padding: 24px;
+        margin: 20px;
+    }
+
+    .table-heading {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pagination-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .pagination-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .real-time-table th,
+    .real-time-table td {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+}
+
+/* Large Desktop - 1200px to 1440px */
+@media (min-width: 1201px) and (max-width: 1440px) {
+    .table-container {
+        padding: clamp(28px, 2.5vw, 36px);
+        margin: clamp(24px, 2vw, 32px);
+    }
+
+    .table-heading {
+        font-size: clamp(26px, 2.5vw, 30px);
+    }
+
+    .real-time-table {
+        min-width: 1200px;
+    }
+
+    .real-time-table th,
+    .real-time-table td {
+        padding: clamp(12px, 2vw, 18px) clamp(18px, 2.5vw, 24px);
+        font-size: clamp(14px, 1.5vw, 16px);
+    }
+}
+
+/* XL Desktop - 1440p and larger */
+@media (min-width: 1441px) and (max-width: 1920px) {
+    .table-container {
+        padding: clamp(32px, 2.5vw, 40px);
+        margin: clamp(28px, 2vw, 36px);
+        max-width: 1800px;
+    }
+
+    .table-heading {
+        font-size: clamp(28px, 2.5vw, 34px);
+    }
+
+    .real-time-table {
+        min-width: 1400px;
+        font-size: clamp(15px, 1.5vw, 18px);
+    }
+
+    .real-time-table th,
+    .real-time-table td {
+        padding: clamp(14px, 2vw, 20px) clamp(20px, 2.5vw, 28px);
+    }
+
+    .pagination-info {
+        font-size: clamp(14px, 1.5vw, 18px);
+    }
+
+    .pagination-btn {
+        padding: clamp(10px, 1.5vw, 14px) clamp(16px, 2vw, 20px);
+        font-size: clamp(14px, 1.5vw, 16px);
+    }
+}
+
+/* Ultra-wide and 4K screens */
+@media (min-width: 1921px) {
+    .table-container {
+        padding: clamp(36px, 2vw, 48px);
+        margin: clamp(32px, 2vw, 44px);
+        max-width: 2000px;
+    }
+
+    .table-heading {
+        font-size: clamp(32px, 2vw, 38px);
+        margin-bottom: clamp(28px, 2vw, 36px);
+    }
+
+    .real-time-table {
+        min-width: 1600px;
+        font-size: clamp(16px, 1.2vw, 20px);
+    }
+
+    .real-time-table th,
+    .real-time-table td {
+        padding: clamp(16px, 1.8vw, 24px) clamp(24px, 2vw, 32px);
+    }
+
+    .status-indicator {
+        font-size: clamp(16px, 1.2vw, 20px);
+        margin-bottom: clamp(24px, 1.8vw, 32px);
+    }
+
+    .pagination-info {
+        font-size: clamp(16px, 1.2vw, 20px);
+    }
+
+    .pagination-btn {
+        padding: clamp(12px, 1.2vw, 16px) clamp(18px, 1.5vw, 24px);
+        font-size: clamp(15px, 1.2vw, 18px);
+    }
+}
+
+/* Print styles for presentation mode */
+@media print {
+    .table-container {
+        padding: 16px;
+        background: white;
+    }
+
+    .pagination-container {
+        display: none;
+    }
+
+    .status-indicator {
+        display: none;
+    }
 }

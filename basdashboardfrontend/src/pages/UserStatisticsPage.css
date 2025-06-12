@@ -1,3 +1,203 @@
-.leaflet-heatmap-layer, .leaflet-layer {
+.user-statistics-page {
+    padding: clamp(16px, 3vw, 32px);
+    background-color: #f5f5f5;
+    min-height: calc(100vh - 64px);
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.user-statistics-page h2 {
+    text-align: center;
+    margin-bottom: clamp(16px, 3vw, 28px);
+    font-size: clamp(18px, 4vw, 26px);
+    color: #333;
+    font-weight: 700;
+}
+
+.map-container {
+    background: white;
+    border-radius: 12px;
+    padding: clamp(12px, 2vw, 24px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    max-width: 1600px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.map-container:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+}
+
+#map {
+    height: clamp(400px, 50vh, 600px);
+    width: 100%;
+    border-radius: 8px;
+    max-height: calc(100vh - 200px);
+}
+
+.leaflet-heatmap-layer,
+.leaflet-layer {
     opacity: 1 !important;
+}
+
+/* Small Desktop - 1080p and under */
+@media (min-width: 769px) and (max-width: 1080px) {
+    .user-statistics-page {
+        padding: 20px;
+    }
+
+    .user-statistics-page h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .map-container {
+        padding: 16px;
+    }
+
+    #map {
+        height: 450px;
+    }
+}
+
+/* Medium Desktop - 1080p to 1200px */
+@media (min-width: 1081px) and (max-width: 1200px) {
+    .user-statistics-page h2 {
+        font-size: 24px;
+    }
+
+    #map {
+        height: 500px;
+    }
+}
+
+/* Responsive map controls */
+@media (max-width: 768px) {
+    .leaflet-control-container {
+        font-size: 12px;
+    }
+
+    .leaflet-control-zoom {
+        margin-right: 8px;
+        margin-bottom: 8px;
+    }
+
+    .leaflet-control-zoom a {
+        width: 32px;
+        height: 32px;
+        line-height: 32px;
+    }
+}
+
+/* Large Desktop - 1200px to 1440px */
+@media (min-width: 1201px) and (max-width: 1440px) {
+    .user-statistics-page {
+        padding: clamp(28px, 2.5vw, 36px);
+    }
+
+    .user-statistics-page h2 {
+        font-size: clamp(26px, 2.5vw, 30px);
+        margin-bottom: clamp(24px, 2vw, 32px);
+    }
+
+    .map-container {
+        padding: clamp(20px, 2vw, 28px);
+        max-width: 1600px;
+    }
+
+    #map {
+        height: clamp(550px, 60vh, 700px);
+    }
+}
+
+/* XL Desktop - 1440p and larger */
+@media (min-width: 1441px) and (max-width: 1920px) {
+    .user-statistics-page {
+        padding: clamp(32px, 2.5vw, 44px);
+        max-width: 1800px;
+        margin: 0 auto;
+    }
+
+    .user-statistics-page h2 {
+        font-size: clamp(28px, 2.5vw, 34px);
+        margin-bottom: clamp(28px, 2vw, 36px);
+    }
+
+    .map-container {
+        padding: clamp(24px, 2vw, 32px);
+        max-width: 1700px;
+    }
+
+    #map {
+        height: clamp(600px, 65vh, 800px);
+    }
+}
+
+/* Ultra-wide and 4K screens */
+@media (min-width: 1921px) {
+    .user-statistics-page {
+        padding: clamp(40px, 2vw, 56px);
+        max-width: 2000px;
+        margin: 0 auto;
+    }
+
+    .user-statistics-page h2 {
+        font-size: clamp(32px, 2vw, 40px);
+        margin-bottom: clamp(32px, 2vw, 44px);
+    }
+
+    .map-container {
+        padding: clamp(28px, 1.8vw, 40px);
+        max-width: 1900px;
+    }
+
+    #map {
+        height: clamp(700px, 70vh, 900px);
+        max-height: calc(100vh - 300px);
+    }
+}
+
+/* Ultra-wide (3440x1440 and similar) */
+@media (min-width: 2560px) {
+    .user-statistics-page {
+        padding: clamp(48px, 1.8vw, 64px);
+    }
+
+    .user-statistics-page h2 {
+        font-size: clamp(36px, 1.5vw, 44px);
+    }
+
+    .map-container {
+        padding: clamp(32px, 1.5vw, 44px);
+    }
+
+    #map {
+        height: clamp(750px, 65vh, 1000px);
+    }
+}
+
+@media (max-width: 768px) {
+    .leaflet-touch .leaflet-control-layers,
+    .leaflet-touch .leaflet-bar {
+        border: 2px solid rgba(0,0,0,0.2);
+        background-clip: padding-box;
+    }
+}
+
+@media print {
+    .user-statistics-page {
+        padding: 16px;
+        background: white;
+    }
+
+    .map-container {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    #map {
+        height: 500px;
+    }
 }
