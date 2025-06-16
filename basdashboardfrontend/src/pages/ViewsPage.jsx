@@ -49,12 +49,14 @@ const ViewsPage = () => {
         const lastDay = new Date(year, monthIndex + 1, 0);
         let current = new Date(firstDay);
         current.setDate(current.getDate() - ((current.getDay() + 6) % 7));
+
         while (current <= lastDay) {
             const week = getISOWeekNumber(current);
             const y = getISOWeekYear(current);
             const start = new Date(current);
             const end = new Date(current);
             end.setDate(start.getDate() + 6);
+
             if (
                 (start.getMonth() === monthIndex || end.getMonth() === monthIndex) &&
                 !weeks.some(w => w.week === week && w.year === y)
@@ -162,168 +164,184 @@ const ViewsPage = () => {
 
     return (
         <div className="views-page">
+            {/* Header Section */}
             <div className="header-row">
                 <h2>Analytics Overview</h2>
                 <div className="dropdown-group">
                     <select
-                        className="month-select"
-                        value={selectedTimeValue}
-                        onChange={e => setSelectedTimeValue(e.target.value)}
-                    >
-                        {(viewType === 'Monthly' ? months : availableYears)
-                            .map(val => <option key={val} value={val}>{val}</option>)}
-                    </select>
-                    <select
-                        className="month-select"
                         value={viewType}
                         onChange={e => {
                             const newView = e.target.value;
                             setViewType(newView);
                             setSelectedTimeValue(newView === 'Monthly' ? 'March' : '2025');
                         }}
+                        className="month-select"
                     >
-                        <option value="Monthly">Monthly</option>
-                        <option value="Yearly">Yearly</option>
+                        <option value="Monthly">Monthly View</option>
+                        <option value="Yearly">Yearly View</option>
+                    </select>
+                    <select
+                        value={selectedTimeValue}
+                        onChange={e => setSelectedTimeValue(e.target.value)}
+                        className="month-select"
+                    >
+                        {(viewType === 'Monthly' ? months : availableYears)
+                            .map(val => <option key={val} value={val}>{val}</option>)}
                     </select>
                 </div>
             </div>
 
+            {/* Main Dashboard Grid */}
             <div className="grid-container">
-                <div className="card chart-card combined-line-chart">
-                    <ResponsiveContainer width="100%" height="85%">
-                        <LineChart data={
-                            viewType === 'Monthly'
-                                ? weeksInMonth.map(({ week, year, start, end }) => ({
-                                    displayLabel: `W${week}`,
-                                    tooltipLabel: `W${week} (${start.toLocaleDateString()} - ${end.toLocaleDateString()})`,
-                                    tractor: clickData['tractor']?.[`${year}-W${week}`] || 0,
-                                    truck: clickData['truck']?.[`${year}-W${week}`] || 0,
-                                    machinery: clickData['machinery']?.[`${year}-W${week}`] || 0
-                                }))
-                                : Array.from({ length: 12 }).map((_, i) => {
-                                    const label = shortMonths[i];
-                                    const year = selectedTimeValue;
-                                    const getSum = (type) => {
-                                        return Object.entries(clickData[type] || {}).reduce((acc, [key, val]) => {
-                                            const match = key.match(/^(\d+)-W(\d+)$/);
-                                            if (!match) return acc;
-                                            const [_, y, w] = match;
-                                            if (y !== year) return acc;
-                                            const d = new Date(`${y}-01-01`);
-                                            const weekStart = new Date(d.setDate(d.getDate() + (parseInt(w) - 1) * 7));
-                                            return weekStart.getMonth() === i ? acc + val : acc;
-                                        }, 0);
-                                    };
-                                    return {
-                                        displayLabel: label,
-                                        tooltipLabel: `${label} ${year}`,
-                                        tractor: getSum('tractor'),
-                                        truck: getSum('truck'),
-                                        machinery: getSum('machinery'),
-                                    };
-                                })
-                        } margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis
-                                dataKey="displayLabel"
-                                fontSize={12}
-                                tick={{ fontSize: 12 }}
-                            />
-                            <YAxis
-                                fontSize={12}
-                                tick={{ fontSize: 12 }}
-                            />
-                            <Tooltip
-                                labelFormatter={(value, payload) => payload?.[0]?.payload.tooltipLabel || value}
-                                contentStyle={{ fontSize: '12px' }}
-                            />
-                            <Line
-                                type="monotone"
-                                dataKey="tractor"
-                                stroke={barColors[0]}
-                                strokeWidth={2}
-                                name="Tractor Clicks"
-                                dot={{ r: 4 }}
-                            />
-                            <Line
-                                type="monotone"
-                                dataKey="truck"
-                                stroke={barColors[1]}
-                                strokeWidth={2}
-                                name="Truck Clicks"
-                                dot={{ r: 4 }}
-                            />
-                            <Line
-                                type="monotone"
-                                dataKey="machinery"
-                                stroke={barColors[2]}
-                                strokeWidth={2}
-                                name="Machinery Clicks"
-                                dot={{ r: 4 }}
-                            />
-                        </LineChart>
-                    </ResponsiveContainer>
-                    <div className="chart-label">Combined Clicks</div>
-                </div>
-
-                <div className="card chart-card equal-height">
-                    <ResponsiveContainer width="100%" height="85%">
-                        <BarChart
-                            layout="vertical"
-                            data={topViews}
-                            margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
-                        >
-                            <XAxis
-                                type="number"
-                                fontSize={12}
-                                tick={{ fontSize: 12 }}
-                            />
-                            <YAxis
-                                type="category"
-                                dataKey="name"
-                                width={80}
-                                fontSize={11}
-                                tick={{ fontSize: 11 }}
-                            />
-                            <Tooltip
-                                formatter={(value) => [`${value}`, 'Views']}
-                                contentStyle={{ fontSize: '12px' }}
-                            />
-                            <Bar dataKey="views">
-                                {topViews.map((entry, i) => (
-                                    <Cell key={entry.name} fill={barColors[i % barColors.length]} />
-                                ))}
-                            </Bar>
-                        </BarChart>
-                    </ResponsiveContainer>
-                    <div className="chart-label">Top Viewed Models</div>
-                </div>
-
-                {heatmap.length > 0 && heatmap[0].length > 0 && (
-                    <div className="card chart-card heatmap-card equal-height">
-                        <h4 className="chart-label">Views Per Hour (CET)</h4>
-                        <div className="heatmap-fixed-wrapper">
-                            <HeatMap
-                                xLabels={xLabels}
-                                yLabels={yLabels}
-                                squares
-                                yLabelWidth={50}
-                                data={heatmap}
-                                height={45}
-                                cellStyle={(bg, val) => ({
-                                    background: getColor(val),
-                                    color: val > max * 0.6 ? '#fff' : '#000',
-                                    fontWeight: 'bold',
-                                    fontSize: '11px',
-                                    border: '1px solid #ccc',
-                                    textAlign: 'center',
-                                    transition: 'all 0.2s ease'
-                                })}
-                                cellRender={(val) => val}
-                            />
+                {/* Desktop Layout: Main chart (left 2/3) + Side charts (right 1/3) */}
+                <div className="dashboard-layout">
+                    {/* Main Chart Section - Left Side (2/3 width) */}
+                    <div className="main-chart-section">
+                        <div className="card chart-card combined-line-chart">
+                            <ResponsiveContainer width="100%" height="90%">
+                                <LineChart
+                                    data={
+                                        viewType === 'Monthly'
+                                            ? weeksInMonth.map(({ week, year, start, end }) => ({
+                                                displayLabel: `W${week}`,
+                                                tooltipLabel: `W${week} (${start.toLocaleDateString()} - ${end.toLocaleDateString()})`,
+                                                tractor: clickData['tractor']?.[`${year}-W${week}`] || 0,
+                                                truck: clickData['truck']?.[`${year}-W${week}`] || 0,
+                                                machinery: clickData['machinery']?.[`${year}-W${week}`] || 0
+                                            }))
+                                            : Array.from({ length: 12 }).map((_, i) => {
+                                                const label = shortMonths[i];
+                                                const year = selectedTimeValue;
+                                                const getSum = (type) => {
+                                                    return Object.entries(clickData[type] || {}).reduce((acc, [key, val]) => {
+                                                        const match = key.match(/^(\d+)-W(\d+)$/);
+                                                        if (!match) return acc;
+                                                        const [_, y, w] = match;
+                                                        if (y !== year) return acc;
+                                                        const d = new Date(`${y}-01-01`);
+                                                        const weekStart = new Date(d.setDate(d.getDate() + (parseInt(w) - 1) * 7));
+                                                        return weekStart.getMonth() === i ? acc + val : acc;
+                                                    }, 0);
+                                                };
+                                                return {
+                                                    displayLabel: label,
+                                                    tooltipLabel: `${label} ${year}`,
+                                                    tractor: getSum('tractor'),
+                                                    truck: getSum('truck'),
+                                                    machinery: getSum('machinery'),
+                                                };
+                                            })
+                                    }
+                                    margin={{ top: 30, right: 30, left: 20, bottom: 40 }}
+                                >
+                                    <CartesianGrid strokeDasharray="3 3" />
+                                    <XAxis
+                                        dataKey="displayLabel"
+                                        fontSize={12}
+                                        tick={{ fontSize: 12 }}
+                                    />
+                                    <YAxis
+                                        fontSize={12}
+                                        tick={{ fontSize: 12 }}
+                                    />
+                                    <Tooltip
+                                        labelFormatter={(value, payload) => payload?.[0]?.payload.tooltipLabel || value}
+                                        contentStyle={{ fontSize: '12px' }}
+                                    />
+                                    <Line
+                                        type="monotone"
+                                        dataKey="tractor"
+                                        stroke={barColors[0]}
+                                        strokeWidth={2}
+                                        name="Tractor Clicks"
+                                        dot={{ r: 4 }}
+                                    />
+                                    <Line
+                                        type="monotone"
+                                        dataKey="truck"
+                                        stroke={barColors[1]}
+                                        strokeWidth={2}
+                                        name="Truck Clicks"
+                                        dot={{ r: 4 }}
+                                    />
+                                    <Line
+                                        type="monotone"
+                                        dataKey="machinery"
+                                        stroke={barColors[2]}
+                                        strokeWidth={2}
+                                        name="Machinery Clicks"
+                                        dot={{ r: 4 }}
+                                    />
+                                </LineChart>
+                            </ResponsiveContainer>
+                            <div className="chart-label">Combined Clicks</div>
                         </div>
                     </div>
-                )}
+
+                    {/* Side Charts Section - Right Side (1/3 width) */}
+                    <div className="side-charts-section">
+                        {/* Top Views Chart */}
+                        <div className="card chart-card equal-height">
+                            <ResponsiveContainer width="100%" height="85%">
+                                <BarChart
+                                    layout="vertical"
+                                    data={topViews}
+                                    margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
+                                >
+                                    <XAxis
+                                        type="number"
+                                        fontSize={12}
+                                        tick={{ fontSize: 12 }}
+                                    />
+                                    <YAxis
+                                        type="category"
+                                        dataKey="name"
+                                        width={80}
+                                        fontSize={11}
+                                        tick={{ fontSize: 11 }}
+                                    />
+                                    <Tooltip
+                                        formatter={(value) => [`${value}`, 'Views']}
+                                        contentStyle={{ fontSize: '12px' }}
+                                    />
+                                    <Bar dataKey="views">
+                                        {topViews.map((entry, i) => (
+                                            <Cell key={entry.name} fill={barColors[i % barColors.length]} />
+                                        ))}
+                                    </Bar>
+                                </BarChart>
+                            </ResponsiveContainer>
+                            <div className="chart-label">Top Models</div>
+                        </div>
+
+                        {/* Heatmap Chart */}
+                        {heatmap.length > 0 && heatmap[0].length > 0 && (
+                            <div className="card chart-card heatmap-card equal-height">
+                                <div className="heatmap-fixed-wrapper">
+                                    <HeatMap
+                                        xLabels={xLabels}
+                                        yLabels={yLabels}
+                                        squares
+                                        yLabelWidth={50}
+                                        data={heatmap}
+                                        height={45}
+                                        cellStyle={(bg, val) => ({
+                                            background: getColor(val),
+                                            color: val > max * 0.6 ? '#fff' : '#000',
+                                            fontWeight: 'bold',
+                                            fontSize: '11px',
+                                            border: '1px solid #ccc',
+                                            textAlign: 'center',
+                                            transition: 'all 0.2s ease'
+                                        })}
+                                        cellRender={(val) => val}
+                                    />
+                                </div>
+                                <div className="chart-label">Activity Heatmap</div>
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
         </div>
     );
