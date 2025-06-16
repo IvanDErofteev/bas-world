@@ -4,24 +4,29 @@ import './SlideshowProgressBar.css';
 
 const SlideshowProgressBar = () => {
     const { isSlideshowActive, timerDuration, currentPageIndex } = useSlideshow();
-    const [key, setKey] = useState(0);
+    const [showBar, setShowBar] = useState(false);
 
     useEffect(() => {
         if (!isSlideshowActive) return;
 
-        // Reinicia la barra cuando cambia la página
-        setKey(prev => prev + 1);
+        setShowBar(false);
+        const timeout = setTimeout(() => {
+            setShowBar(true);
+        }, 10);
+
+        return () => clearTimeout(timeout);
     }, [currentPageIndex, isSlideshowActive]);
 
     if (!isSlideshowActive) return null;
 
     return (
         <div className="progress-container">
-            <div
-                key={key}
-                className="progress-bar"
-                style={{ animationDuration: `${timerDuration}ms` }}
-            />
+            {showBar && (
+                <div
+                    className="progress-bar"
+                    style={{ animationDuration: `${timerDuration}ms` }}
+                />
+            )}
         </div>
     );
 };

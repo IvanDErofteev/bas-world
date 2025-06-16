@@ -3,7 +3,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 8px; /* más alta */
+    height: 8px;
     background-color: rgba(255, 255, 255, 0.3);
     z-index: 2000;
     overflow: hidden;
@@ -18,7 +18,6 @@
     animation-name: fillBar;
     animation-timing-function: linear;
     animation-fill-mode: forwards;
-    /* Puedes agregar sombra o gradiente si quieres */
 }
 
 @keyframes fillBar {
