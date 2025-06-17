@@ -11,6 +11,7 @@ import UserStatisticsFullPage from "./pages/UserStatisticsFullPage.jsx";
 import RealTimeEventsPage from "./pages/RealTimeEventsPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import GenerateEventsPage from "./pages/GenerateEventsPage.jsx";
+import UserLogsPage from "./pages/UserLogsPage.jsx";
 import SlideshowExit from './components/SlideshowExit/SlideshowExit';
 import SlideshowProgressBar from './components/SlideshowSettings/SlideshowProgressBar';
 
@@ -33,6 +34,7 @@ const AppContent = () => {
                         <Route path="/UserStatistics" element={<UserStatisticsPage />} />
                         <Route path="/RealTimeEvents" element={<RealTimeEventsPage/>} />
                         <Route path="/EventGenerator" element={<GenerateEventsPage/>}/>
+                        <Route path="/UserLogs" element={<UserLogsPage/>}/>
                     </Routes>
                 </div>
                 <SlideshowExit />

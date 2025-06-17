@@ -19,10 +19,10 @@ export const SlideshowProvider = ({ children }) => {
     const [currentPageIndex, setCurrentPageIndex] = useState(0);
 
     const scrollToPosition = (position) => {
-        window.scrollTo({
-            top: position,
-            behavior: 'smooth'
-        });
+        // window.scrollTo({
+        //     top: position,
+        //     behavior: 'smooth'
+        // });
     };
 
     useEffect(() => {

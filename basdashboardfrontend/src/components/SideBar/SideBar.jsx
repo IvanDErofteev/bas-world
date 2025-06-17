@@ -24,10 +24,14 @@ const SideBar = () => {
                     <img src="/src/images/UserStatistics.png" alt="UserStatistics Icon" className="icon" />
                 </li>
                 <li>
+                    <NavLink to="/UserLogs" activeClassName="active">User Logs</NavLink>
+                    <img src="/src/images/UserStatistics.png" alt="UserLogs Icon" className="icon" />
+                </li>
+                <li>
                     <NavLink to="/RealTimeEvents" activeClassName="active">Real-Time Events</NavLink>
                     <img src="/src/images/RealTimeEvents.png" alt="RealTimeEvents Icon" className="icon" />
                 </li>
-                <li className="slideshow-toggle" styles={{paddingBottom: "0px !important", borderBottom: "0px solid #006400 !important"}}>
+                <li className="slideshow-toggle">
                     <button onClick={toggleSlideshow} className="slideshow-button">
                         Start Slideshow
                     </button>
