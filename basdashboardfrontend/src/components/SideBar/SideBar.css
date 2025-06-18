@@ -1,33 +1,40 @@
 .panel {
+    position: fixed;
+    top: 105px; /* Start below header (100px height + 5px divider) */
+    left: 0;
     display: flex;
     flex-direction: column;
     background-color: forestgreen;
     width: 250px;
-    height: 100vh;
+    height: calc(100vh - 105px); /* Subtract header height */
     box-sizing: border-box;
     border-right: 2px solid #006400;
-    flex-shrink: 0; 
+    flex-shrink: 0;
+    z-index: 1000;
+    overflow-y: auto;
 }
 
 ul {
     list-style-type: none; /* Remove list bullets */
 }
+
 .links li{
     padding-bottom: 10px;
     border-bottom: 2px solid #006400;
 }
+
 li {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 40px 0;
+    margin: 20px 0;
+    padding: 0 15px;
 }
-
 
 a {
     color: white;
     text-decoration: none;
-    font-size: 28px;
+    font-size: 18px;
     font-style: inherit;
     position: relative;
     flex: 1; 
@@ -48,20 +55,20 @@ a::after {
 a:hover::after{
     width: 100%;
 }
+
 .active{
     font-weight: bold;
 }
 
 .icon{
-    padding: 10px;
-    width: 40px;
-    height: 40px;
+    padding: 8px;
+    width: 30px;
+    height: 30px;
 }
 
 .slideshow-toggle {
     margin-top: auto;
     padding: 20px;
-
     padding-bottom: 0px !important;
     border-bottom: 0px solid #006400 !important;
 }
@@ -80,4 +87,56 @@ a:hover::after{
 
 .slideshow-button:hover {
     background-color: #45a049;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .panel {
+        width: 200px;
+        top: 105px;
+        height: calc(100vh - 105px);
+    }
+    
+    a {
+        font-size: 16px;
+    }
+    
+    .icon {
+        width: 25px;
+        height: 25px;
+        padding: 6px;
+    }
+    
+    li {
+        margin: 15px 0;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .panel {
+        width: 180px;
+        top: 105px;
+        height: calc(100vh - 105px);
+    }
+    
+    a {
+        font-size: 14px;
+    }
+    
+    .icon {
+        width: 20px;
+        height: 20px;
+        padding: 5px;
+    }
+    
+    li {
+        margin: 12px 0;
+        padding: 0 8px;
+    }
+    
+    .slideshow-button {
+        font-size: 12px;
+        padding: 8px;
+    }
 }

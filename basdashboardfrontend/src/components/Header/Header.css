@@ -1,8 +1,12 @@
 .header-container {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-  }
-  
-  .header-panel {
+    z-index: 1001;
+}
+
+.header-panel {
     height: 100px;
     width: 100%;
     background-color: white;
@@ -11,18 +15,18 @@
     align-items: center;
     position: relative;
     z-index: 2;
-  }
-  
-  .header-image {
+}
+
+.header-image {
     max-height: 80px;
     object-fit: contain;
-  }
-  
-  .header-divider {
+}
+
+.header-divider {
     height: 5px;
     width: 100%;
     background-color: black;
     position: relative;
     z-index: 1;
-  }
+}
   
