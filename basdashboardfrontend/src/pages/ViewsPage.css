@@ -1,4 +1,4 @@
-/* Enhanced ViewsPage Styles - Fixed for ResponsiveContainer Compatibility */
+/* Base page layout */
 .views-page {
   padding: clamp(16px, 2vw, 32px);
   width: 100%;
@@ -11,7 +11,7 @@
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Enhanced Header */
+/* Header row */
 .header-row {
   display: flex;
   justify-content: space-between;
@@ -63,7 +63,7 @@
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
-/* FIXED: Flexbox Layout - ResponsiveContainer Compatible */
+/* Main grid layout */
 .grid-container {
   display: flex;
   flex-direction: column;
@@ -74,7 +74,7 @@
   padding: 0 clamp(4px, 1vw, 8px);
 }
 
-/* Enhanced Cards */
+/* Layout and card styles */
 .card {
   border-radius: 16px;
   min-height: clamp(300px, 35vh, 400px);
@@ -104,7 +104,6 @@
   color: #1e293b;
 }
 
-/* Chart Labels */
 .chart-label {
   text-align: center;
   margin-top: clamp(8px, 1.5vw, 16px);
@@ -113,7 +112,6 @@
   color: #333;
 }
 
-/* MAIN LAYOUT: Left chart (2/3) + Right stacked charts (1/3) */
 .dashboard-layout {
   display: flex;
   gap: clamp(16px, 2.5vw, 24px);
@@ -133,25 +131,19 @@
   gap: clamp(16px, 2.5vw, 24px);
 }
 
-/* FIXED: Combined Line Chart - Left Side */
 .combined-line-chart {
   width: 100%;
   min-height: 500px;
   height: 500px;
 }
 
-.combined-line-chart .chart-header h3 {
-  font-size: clamp(18px, 2.5vw, 22px);
-}
-
-/* Right Side Charts - Equal Height */
 .equal-height {
   flex: 1;
   min-height: 238px;
   height: 238px;
 }
 
-/* Enhanced Heatmap */
+/* Heatmap specific */
 .heatmap-card {
   min-height: clamp(300px, 32vh, 380px);
   align-items: center;
@@ -176,92 +168,47 @@
   z-index: 2;
 }
 
-/* RESPONSIVE: Flexbox Layout - Chart-Compatible */
-@media (min-width: 768px) {
-  .grid-container {
-    gap: clamp(20px, 2.5vw, 32px);
-  }
-
-  .dashboard-layout {
-    gap: clamp(20px, 2.5vw, 32px);
-  }
+/* Custom legends */
+.custom-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  text-align: center;
 }
 
-@media (min-width: 1024px) {
-  .grid-container {
-    gap: clamp(20px, 2.5vw, 32px);
-  }
-
-  .dashboard-layout {
-    gap: clamp(24px, 2.5vw, 32px);
-    min-height: 520px;
-  }
-
-  .combined-line-chart {
-    min-height: 520px;
-    height: 520px;
-  }
-
-  .equal-height {
-    min-height: 248px;
-    height: 248px;
-  }
+.custom-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
-@media (min-width: 1400px) {
-  .views-page {
-    padding: clamp(24px, 2vw, 40px);
-  }
-
-  .grid-container {
-    gap: clamp(24px, 3vw, 36px);
-  }
-
-  .dashboard-layout {
-    gap: clamp(28px, 3vw, 36px);
-    min-height: 550px;
-  }
-
-  .combined-line-chart {
-    min-height: 550px;
-    height: 550px;
-  }
-
-  .equal-height {
-    min-height: 261px;
-    height: 261px;
-  }
+.custom-legend span::before {
+  content: '●';
+  display: inline-block;
+  margin-right: 4px;
 }
 
-@media (min-width: 1800px) {
-  .grid-container {
-    gap: clamp(28px, 3vw, 40px);
-  }
-
-  .dashboard-layout {
-    gap: clamp(32px, 3vw, 40px);
-    min-height: 600px;
-  }
-
-  .combined-line-chart {
-    min-height: 600px;
-    height: 600px;
-  }
-
-  .equal-height {
-    min-height: 284px;
-    height: 284px;
-  }
+/* Centered subtitle (e.g., "Views", "Hourly Activity") */
+.chart-subtitle {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 8px;
 }
 
-/* Enhanced Chart Styling with ResponsiveContainer Fix */
+/* Recharts overrides */
 .recharts-wrapper {
   max-width: 100% !important;
   overflow: hidden !important;
   border-radius: 8px;
 }
 
-/* IMPORTANT: ResponsiveContainer CSS Grid Fix */
 .chart-card .recharts-responsive-container {
   position: relative !important;
 }
@@ -285,7 +232,70 @@
   stroke: #f1f5f9;
 }
 
-/* Mobile Optimizations - Stack Vertically */
+/* Responsive */
+@media (min-width: 768px) {
+  .grid-container {
+    gap: clamp(20px, 2.5vw, 32px);
+  }
+
+  .dashboard-layout {
+    gap: clamp(20px, 2.5vw, 32px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-layout {
+    min-height: 520px;
+  }
+
+  .combined-line-chart {
+    min-height: 520px;
+    height: 520px;
+  }
+
+  .equal-height {
+    min-height: 248px;
+    height: 248px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .views-page {
+    padding: clamp(24px, 2vw, 40px);
+  }
+
+  .dashboard-layout {
+    min-height: 550px;
+  }
+
+  .combined-line-chart {
+    min-height: 550px;
+    height: 550px;
+  }
+
+  .equal-height {
+    min-height: 261px;
+    height: 261px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .dashboard-layout {
+    min-height: 600px;
+  }
+
+  .combined-line-chart {
+    min-height: 600px;
+    height: 600px;
+  }
+
+  .equal-height {
+    min-height: 284px;
+    height: 284px;
+  }
+}
+
+/* Mobile layout */
 @media (max-width: 767px) {
   .views-page {
     padding: 16px;
@@ -308,25 +318,10 @@
     min-width: auto;
   }
 
-  .grid-container {
-    gap: 16px;
-    padding: 0;
-  }
-
-  /* Mobile: Stack all charts vertically */
   .dashboard-layout {
     flex-direction: column;
     gap: 16px;
     min-height: auto;
-  }
-
-  .main-chart-section {
-    flex: none;
-  }
-
-  .side-charts-section {
-    flex: none;
-    gap: 16px;
   }
 
   .combined-line-chart {
@@ -334,13 +329,10 @@
     height: 300px;
   }
 
-  .equal-height {
-    min-height: 280px;
-    height: 280px;
-  }
-
+  .equal-height,
   .card {
     min-height: 280px;
+    height: 280px;
   }
 
   .chart-header {
@@ -357,7 +349,7 @@
   }
 }
 
-/* Print Styles */
+/* Print support */
 @media print {
   .views-page {
     background: white;
@@ -375,7 +367,7 @@
   }
 }
 
-/* Loading States */
+/* Loading */
 .chart-card:empty::before {
   content: "Loading chart data...";
   display: flex;
@@ -386,7 +378,7 @@
   font-style: italic;
 }
 
-/* Smooth Animations */
+/* Animations */
 .card {
   animation: fadeInUp 0.6s ease-out;
 }
@@ -400,4 +392,22 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+.custom-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.chart-subtitle {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 8px;
 }
