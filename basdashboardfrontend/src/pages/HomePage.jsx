@@ -14,6 +14,7 @@ import {
 
 import { Client } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
+import PageContainer from '../components/SlideshowSettings/PageContainer';
 
 const COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff8042", "#8dd1e1"];
 
@@ -136,7 +137,7 @@ export default function Home() {
   }, []);
 
   return (
-      <div className="home-container">
+      <PageContainer className="home-container">
         <div className="charts-row">
           <div className="chart-box">
             <h3>Browser Usage Distribution</h3>
@@ -268,6 +269,6 @@ export default function Home() {
             </ResponsiveContainer>
           </div>
         </div>
-      </div>
+      </PageContainer>
   );
 }
