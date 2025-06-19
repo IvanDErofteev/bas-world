@@ -18,10 +18,17 @@ import SlideshowProgressBar from './components/SlideshowSettings/SlideshowProgre
 const AppContent = () => {
     const { handleMouseMove, isSlideshowActive, isCursorMoving } = useSlideshow();
 
+    const handleAppMouseMove = (e) => {
+        if (isSlideshowActive) {
+            handleMouseMove();
+        }
+    };
+
     return (
         <div 
-            className={`app ${isSlideshowActive && !isCursorMoving ? 'hide-cursor' : ''}`} 
-            onMouseMove={handleMouseMove}
+            className={`app ${isSlideshowActive ? 'slideshow-active' : ''} ${isSlideshowActive && !isCursorMoving ? 'hide-cursor' : ''}`} 
+            onMouseMove={handleAppMouseMove}
+            style={{ position: 'relative', width: '100%', height: '100%' }}
         >
             <Header />
             <div className="container">

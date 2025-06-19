@@ -18,6 +18,12 @@ html, body {
     overflow: hidden;
     margin-left: 250px; /* Account for fixed sidebar width */
     margin-top: 105px; /* Account for fixed header height */
+    transition: margin-left 0.3s ease; /* Smooth transition when sidebar disappears */
+}
+
+/* When slideshow is active, remove the left margin to fill the sidebar space */
+.app.slideshow-active .container {
+    margin-left: 0;
 }
 
 .content {
@@ -42,12 +48,20 @@ html, body {
         margin-left: 200px;
         margin-top: 105px;
     }
+    
+    .app.slideshow-active .container {
+        margin-left: 0;
+    }
 }
 
 @media (max-width: 480px) {
     .container {
         margin-left: 180px;
         margin-top: 105px;
+    }
+    
+    .app.slideshow-active .container {
+        margin-left: 0;
     }
 }
 

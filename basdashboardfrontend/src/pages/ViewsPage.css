@@ -67,7 +67,7 @@
 .grid-container {
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 2.5vw, 24px);
+  gap: clamp(20px, 3vw, 32px);
   margin: 0;
   width: 100%;
   box-sizing: border-box;
@@ -77,7 +77,6 @@
 /* Layout and card styles */
 .card {
   border-radius: 16px;
-  min-height: clamp(300px, 35vh, 400px);
   display: flex;
   flex-direction: column;
   color: #1e293b;
@@ -112,40 +111,34 @@
   color: #333;
 }
 
-.dashboard-layout {
-  display: flex;
-  gap: clamp(16px, 2.5vw, 24px);
+/* Top row - Combined Clicks */
+.top-row {
   width: 100%;
-  min-height: 500px;
-}
-
-.main-chart-section {
-  flex: 2;
-  display: flex;
-}
-
-.side-charts-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(16px, 2.5vw, 24px);
 }
 
 .combined-line-chart {
   width: 100%;
-  min-height: 500px;
-  height: 500px;
+  height: clamp(250px, 35vh, 350px);
+  min-height: 250px;
 }
 
-.equal-height {
-  flex: 1;
-  min-height: 238px;
-  height: 238px;
+/* Bottom row - Top Models and Activity Heatmap */
+.bottom-row {
+  display: flex;
+  gap: clamp(20px, 3vw, 32px);
+  width: 100%;
 }
 
-/* Heatmap specific */
+.top-models-chart {
+  flex: 2;
+  height: clamp(200px, 25vh, 280px);
+  min-height: 200px;
+}
+
 .heatmap-card {
-  min-height: clamp(300px, 32vh, 380px);
+  flex: 1;
+  height: clamp(200px, 25vh, 280px);
+  min-height: 200px;
   align-items: center;
   justify-content: center;
 }
@@ -232,30 +225,25 @@
   stroke: #f1f5f9;
 }
 
-/* Responsive */
+/* Responsive design */
 @media (min-width: 768px) {
   .grid-container {
-    gap: clamp(20px, 2.5vw, 32px);
+    gap: clamp(24px, 3vw, 40px);
   }
 
-  .dashboard-layout {
-    gap: clamp(20px, 2.5vw, 32px);
+  .bottom-row {
+    gap: clamp(24px, 3vw, 40px);
   }
 }
 
 @media (min-width: 1024px) {
-  .dashboard-layout {
-    min-height: 520px;
-  }
-
   .combined-line-chart {
-    min-height: 520px;
-    height: 520px;
+    height: clamp(280px, 40vh, 400px);
   }
 
-  .equal-height {
-    min-height: 248px;
-    height: 248px;
+  .top-models-chart,
+  .heatmap-card {
+    height: clamp(220px, 30vh, 320px);
   }
 }
 
@@ -264,34 +252,24 @@
     padding: clamp(24px, 2vw, 40px);
   }
 
-  .dashboard-layout {
-    min-height: 550px;
-  }
-
   .combined-line-chart {
-    min-height: 550px;
-    height: 550px;
+    height: clamp(300px, 45vh, 450px);
   }
 
-  .equal-height {
-    min-height: 261px;
-    height: 261px;
+  .top-models-chart,
+  .heatmap-card {
+    height: clamp(240px, 35vh, 360px);
   }
 }
 
 @media (min-width: 1800px) {
-  .dashboard-layout {
-    min-height: 600px;
-  }
-
   .combined-line-chart {
-    min-height: 600px;
-    height: 600px;
+    height: clamp(320px, 50vh, 500px);
   }
 
-  .equal-height {
-    min-height: 284px;
-    height: 284px;
+  .top-models-chart,
+  .heatmap-card {
+    height: clamp(260px, 40vh, 400px);
   }
 }
 
@@ -318,21 +296,24 @@
     min-width: auto;
   }
 
-  .dashboard-layout {
+  .grid-container {
+    gap: 20px;
+  }
+
+  .bottom-row {
     flex-direction: column;
-    gap: 16px;
-    min-height: auto;
+    gap: 20px;
   }
 
   .combined-line-chart {
-    min-height: 300px;
-    height: 300px;
+    height: 220px;
+    min-height: 220px;
   }
 
-  .equal-height,
-  .card {
-    min-height: 280px;
-    height: 280px;
+  .top-models-chart,
+  .heatmap-card {
+    height: 180px;
+    min-height: 180px;
   }
 
   .chart-header {
@@ -392,22 +373,4 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-.custom-legend {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  font-size: 13px;
-  font-weight: 500;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-  text-align: center;
-}
-
-.chart-subtitle {
-  text-align: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: #64748b;
-  margin-bottom: 8px;
 }
