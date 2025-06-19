@@ -22,7 +22,6 @@ const AppContent = () => {
     const handleAppMouseMove = (e) => {
         if (isSlideshowActive) {
             handleMouseMove();
-            
         }
     };
 
