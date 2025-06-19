@@ -140,16 +140,17 @@ export default function Home() {
         <div className="charts-row">
           <div className="chart-box">
             <h3>Browser Usage Distribution</h3>
-            <ResponsiveContainer width="100%" height={280}>
+            <ResponsiveContainer width="100%">
               <PieChart>
                 <Tooltip />
                 <Pie
                     data={browserData}
                     dataKey="value"
                     nameKey="name"
-                    cx="50%"
-                    cy="50%"
-                    outerRadius="70%"
+                  
+                    // cx="50%"
+                    // cy="50%"
+                    // outerRadius="70%"
                     labelLine
                     label={renderCustomizedLabel}
                     isAnimationActive={true}
@@ -165,16 +166,16 @@ export default function Home() {
 
           <div className="chart-box">
             <h3>Operating System Distribution</h3>
-            <ResponsiveContainer width="100%" height={280}>
+            <ResponsiveContainer width="100%">
               <PieChart>
                 <Tooltip />
                 <Pie
                     data={osData}
                     dataKey="value"
                     nameKey="name"
-                    cx="50%"
-                    cy="50%"
-                    outerRadius="70%"
+                    // cx="50%"
+                    // cy="50%"
+                    // outerRadius="70%"
                     labelLine
                     label={renderCustomizedLabel}
                     isAnimationActive={true}
@@ -190,16 +191,16 @@ export default function Home() {
 
           <div className="chart-box">
             <h3>Device Usage Distribution</h3>
-            <ResponsiveContainer width="100%" height={280}>
+            <ResponsiveContainer width="100%">
               <PieChart>
                 <Tooltip />
                 <Pie
                     data={deviceData}
                     dataKey="value"
                     nameKey="name"
-                    cx="50%"
-                    cy="50%"
-                    outerRadius="70%"
+                    // cx="50%"
+                    // cy="50%"
+                    // outerRadius="70%"
                     labelLine
                     label={renderCustomizedLabel}
                     isAnimationActive={true}
@@ -214,59 +215,62 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="charts-row">
-          <div className="chart-box">
-            <h3>Engine Usage Distribution</h3>
-            <ResponsiveContainer width="100%" height={280}>
-              <BarChart
-                  data={engineData}
-                  margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
-              >
-                <Tooltip />
-                <XAxis
-                    dataKey="name"
-                    angle={-45}
-                    textAnchor="end"
-                    height={60}
-                    fontSize={12}
-                />
-                <YAxis fontSize={12} />
-                <Bar
-                    dataKey="value"
-                    isAnimationActive={true}
-                    animationDuration={300}
+        <div className="charts-row margin-bottom">
+          
+            <div className="chart-box">
+              <h3>Engine Usage Distribution</h3>
+              <ResponsiveContainer width="100%"  >
+                <BarChart
+                    data={engineData}
+                    // margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
                 >
-                  {engineData.map((entry, index) => (
-                      <Cell key={`cell-engine-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+                  <Tooltip />
+                  <XAxis
+                      dataKey="name"
+                      angle={-45}
+                      textAnchor="end"
+                      height={60}
+                      fontSize={12}
+                  />
+                  <YAxis fontSize={12} />
+                  <Bar
+                      dataKey="value"
+                      isAnimationActive={true}
+                      animationDuration={300}
+                  >
+                    {engineData.map((entry, index) => (
+                        <Cell key={`cell-engine-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="chart-box bar-chart">
+              <h3>Clicks per Element</h3>
+              <ResponsiveContainer width="100%" >
+                <BarChart data={clickData} layout="vertical" >
+                  <XAxis type="number" fontSize={12} />
+                  <YAxis type="category" dataKey="name" width={80} fontSize={11} />
+                  <Tooltip />
+                  <Bar dataKey="clicks" fill="#8884d8" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div className="chart-box bar-chart">
+              <h3>Event Types Distribution</h3>
+              <ResponsiveContainer width="100%" >
+                <BarChart data={eventTypeData} layout="vertical" >
+                  <XAxis type="number" fontSize={12} />
+                  <YAxis type="category" dataKey="name" width={120} fontSize={11} />
+                  <Tooltip />
+                  <Bar dataKey="count" fill="#82ca9d" />
+                </BarChart>
+              </ResponsiveContainer>
+        
           </div>
 
-          <div className="chart-box bar-chart">
-            <h3>Clicks per Element</h3>
-            <ResponsiveContainer width="100%" height={280}>
-              <BarChart data={clickData} layout="vertical" margin={{ left: 80, right: 20 }}>
-                <XAxis type="number" fontSize={12} />
-                <YAxis type="category" dataKey="name" width={80} fontSize={11} />
-                <Tooltip />
-                <Bar dataKey="clicks" fill="#8884d8" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="chart-box bar-chart">
-            <h3>Event Types Distribution</h3>
-            <ResponsiveContainer width="100%" height={280}>
-              <BarChart data={eventTypeData} layout="vertical" margin={{ left: 120, right: 20 }}>
-                <XAxis type="number" fontSize={12} />
-                <YAxis type="category" dataKey="name" width={120} fontSize={11} />
-                <Tooltip />
-                <Bar dataKey="count" fill="#82ca9d" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
         </div>
       </div>
   );
