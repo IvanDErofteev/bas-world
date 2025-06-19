@@ -114,9 +114,24 @@
 
 .dashboard-layout {
   display: flex;
+  flex-direction: column;
   gap: clamp(16px, 2.5vw, 24px);
   width: 100%;
-  min-height: 500px;
+}
+
+.bottom-row {
+  display: flex;
+  gap: clamp(16px, 2.5vw, 24px);
+}
+
+.bottom-left-chart {
+  flex: 2;
+  min-height: clamp(238px, 25vh, 300px);
+}
+
+.bottom-right-chart {
+  flex: 1;
+  min-height: clamp(238px, 25vh, 300px);
 }
 
 .main-chart-section {
@@ -143,22 +158,30 @@
   height: 238px;
 }
 
-/* Heatmap specific */
+/* Heatmap specific - FIXED for 1440p */
 .heatmap-card {
   min-height: clamp(300px, 32vh, 380px);
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
+  padding: clamp(12px, 1.5vw, 18px);
+  display: flex;
+  flex-direction: column;
 }
 
 .heatmap-fixed-wrapper {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  overflow-x: auto;
-  max-width: 100%;
-  overflow: auto;
-  margin: 0;
-  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(8px, 1vw, 16px);
+  min-height: 0; /* Allow shrinking */
+}
+
+/* Scale heatmap based on screen size - Force override */
+.heatmap-fixed-wrapper > div {
+  transform: scale(0.7) !important;
+  transform-origin: center !important;
 }
 
 .heatmap-fixed-wrapper .cell:hover {
@@ -193,13 +216,21 @@
   margin-right: 4px;
 }
 
-/* Centered subtitle (e.g., "Views", "Hourly Activity") */
+/* Centered subtitle */
 .chart-subtitle {
   text-align: center;
-  font-size: 14px;
+  font-size: clamp(12px, 1.5vw, 16px);
   font-weight: 600;
   color: #64748b;
-  margin-bottom: 8px;
+  margin-bottom: clamp(6px, 1vw, 12px);
+  margin-top: 0;
+}
+
+/* Heatmap specific chart label */
+.heatmap-card .chart-label {
+  margin-top: clamp(8px, 1vw, 16px);
+  margin-bottom: 0;
+  font-size: clamp(12px, 1.5vw, 16px);
 }
 
 /* Recharts overrides */
@@ -243,23 +274,28 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (max-height: 1080px) and (min-width: 1024px) {
   .dashboard-layout {
-    min-height: 520px;
+    min-height: 470px;
   }
 
   .combined-line-chart {
-    min-height: 520px;
-    height: 520px;
+    min-height: 460px !important;
+    height: 460px !important;
   }
 
-  .equal-height {
-    min-height: 248px;
-    height: 248px;
+  .equal-height,
+  .bottom-left-chart,
+  .bottom-right-chart {
+    min-height: 300px !important;
+    height: 385px !important;
+    padding-bottom: 10px;
+    padding-top: 7px;
   }
 }
 
-@media (min-width: 1400px) {
+
+@media (min-width: 2000px) {
   .views-page {
     padding: clamp(24px, 2vw, 40px);
   }
@@ -277,21 +313,37 @@
     min-height: 261px;
     height: 261px;
   }
+
+
+  .heatmap-fixed-wrapper > div {
+    transform: scale(1.15) !important;
+  }
+
+  .heatmap-card {
+    justify-content: space-between;
+  }
 }
 
-@media (min-width: 1800px) {
+@media (min-width: 1500px) and (max-width: 1999px) {
   .dashboard-layout {
     min-height: 600px;
   }
 
   .combined-line-chart {
-    min-height: 600px;
-    height: 600px;
+    min-height: 500px;
+    height: 500px;
   }
 
-  .equal-height {
-    min-height: 284px;
-    height: 284px;
+  .equal-height,
+  .bottom-left-chart,
+  .bottom-right-chart {
+    min-height: 564px;
+    height: 554px;
+  }
+
+  /* Even larger scaling for very large screens */
+  .heatmap-fixed-wrapper > div {
+    transform: scale(1) !important;
   }
 }
 
@@ -345,7 +397,23 @@
   }
 
   .heatmap-fixed-wrapper {
-    padding: 16px;
+    padding: 8px;
+  }
+
+  .heatmap-fixed-wrapper > div {
+    transform: scale(0.8) !important;
+  }
+
+  .heatmap-card {
+    padding: 8px;
+  }
+
+  .heatmap-card .chart-subtitle {
+    margin-bottom: 4px;
+  }
+
+  .heatmap-card .chart-label {
+    margin-top: 4px;
   }
 }
 
@@ -393,6 +461,7 @@
     transform: translateY(0);
   }
 }
+
 .custom-legend {
   display: flex;
   justify-content: center;
