@@ -16,6 +16,7 @@
     "@stomp/stompjs": "^7.1.1",
     "@tanstack/react-table": "^8.21.2",
     "axios": "^1.8.4",
+    "framer-motion": "^12.18.1",
     "global": "^4.4.0",
     "i": "^0.3.7",
     "leaflet": "^1.9.4",

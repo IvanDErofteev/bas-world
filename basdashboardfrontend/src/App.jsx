@@ -18,6 +18,7 @@ import SlideshowProgressBar from './components/SlideshowSettings/SlideshowProgre
 const AppContent = () => {
     const { handleMouseMove, isSlideshowActive, isCursorMoving } = useSlideshow();
 
+
     const handleAppMouseMove = (e) => {
         if (isSlideshowActive) {
             handleMouseMove();

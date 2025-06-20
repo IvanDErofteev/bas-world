@@ -7,6 +7,7 @@ import {
 import HeatMap from 'react-heatmap-grid';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
+import PageContainer from '../components/SlideshowSettings/PageContainer';
 
 // Constants
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -155,7 +156,7 @@ const ViewsPage = () => {
   };
 
   return (
-    <div className="views-page">
+    <PageContainer className="views-page">
       <div className="header-row">
         <h2>Analytics Overview</h2>
         <div className="dropdown-group">
@@ -299,7 +300,7 @@ const ViewsPage = () => {
           </div>
         </div>
       </div>
-    </div>
+    </PageContainer>
   );
 };
 

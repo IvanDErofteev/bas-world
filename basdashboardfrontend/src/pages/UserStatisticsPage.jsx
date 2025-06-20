@@ -5,6 +5,7 @@ import 'leaflet.heat';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import { getAllEvents } from '../apis/EventAPI';
+import PageContainer from '../components/SlideshowSettings/PageContainer';
 import "./UserStatisticsPage.css";
 
 const UserStatisticsPage = () => {
@@ -130,12 +131,14 @@ const UserStatisticsPage = () => {
     }, []);
 
     return (
+        <PageContainer>
         <div className="user-statistics-page">
             <h2>User Location Heatmap</h2>
             <div className="map-container">
                 <div id="map"></div>
             </div>
         </div>
+        </PageContainer>
     );
 };
 
