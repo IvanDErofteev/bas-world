@@ -1,0 +1,39 @@
+version: '3.9'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: basworld_db
+      MYSQL_USER: basworld_user
+      MYSQL_PASSWORD: BASworldpassword1!
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build: ./api
+    container_name: basdashboard-backend-app
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/basworld_db
+      SPRING_DATASOURCE_USERNAME: basworld_user
+      SPRING_DATASOURCE_PASSWORD: BASworldpassword1!
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./basdashboardfrontend
+    container_name: basdashboard-frontend-app
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  db_data:

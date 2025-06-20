@@ -53,8 +53,8 @@ public class EventGeneratorService {
         if (scheduledTask == null || scheduledTask.isDone()) {
             scheduledTask = scheduler.scheduleAtFixedRate(
                 this::generateContinuousEvents,
-                0,  // Start immediately
-                4,  // Run every 2 seconds
+                0,
+                4,
                 TimeUnit.SECONDS
             );
         }
@@ -68,10 +68,8 @@ public class EventGeneratorService {
 
     private void generateContinuousEvents() {
         try {
-            // Generate 2-3 random events
-            int numberOfEvents = (int) (Math.random() * 2) + 3; // Random number between 2 and 3
+            int numberOfEvents = (int) (Math.random() * 2) + 3;
             generateEvents(numberOfEvents);
-            // Broadcast the updated events after each generation
             eventWebSocketController.broadcastAllEvents();
         } catch (Exception e) {
             System.err.println("Error in continuous event generation: " + e.getMessage());
@@ -92,11 +90,9 @@ public class EventGeneratorService {
             throw new IllegalStateException("Required data not found in database");
         }
 
-        // Set start date to January 1st, 2023
         LocalDateTime startDate = LocalDateTime.of(2023, 1, 1, 0, 0);
         LocalDateTime endDate = LocalDateTime.now();
-        
-        // Calculate total minutes between start and end date
+
         long totalMinutes = ChronoUnit.MINUTES.between(startDate, endDate);
         
         List<EventEntity> events = new ArrayList<>();
@@ -104,12 +100,10 @@ public class EventGeneratorService {
         for (int i = 0; i < numberOfEvents; i++) {
             UserEntity user = getRandomElement(users);
             String eventType = getRandomEventType();
-            
-            // Generate random timestamp between start and end date
+
             long randomMinutes = (long) (Math.random() * totalMinutes);
             LocalDateTime eventTime = startDate.plusMinutes(randomMinutes);
 
-            // Generate page visit event first if needed
             if (!eventType.equals("page_visit")) {
                 EventEntity pageVisitEvent = createEvent(
                     user, "page_visit", eventTime.minusMinutes(5),
@@ -117,7 +111,6 @@ public class EventGeneratorService {
                 );
                 events.add(pageVisitEvent);
 
-                // Generate view_item_list event if needed
                 if (Arrays.asList("select_item", "sort", "element_interaction").contains(eventType)) {
                     EventEntity viewListEvent = createEvent(
                         user, "view_item_list", eventTime.minusMinutes(2),
@@ -127,7 +120,6 @@ public class EventGeneratorService {
                 }
             }
 
-            // Generate the main event
             EventEntity mainEvent = createEvent(
                 user, eventType, eventTime,
                 browsers, devices, engines, operatingSystems, pages, items
@@ -153,7 +145,6 @@ public class EventGeneratorService {
         List<PageEntity> pages,
         List<ItemEntity> items
     ) {
-        // Create session
         SessionEntity session = SessionEntity.builder()
             .browser(getRandomElement(browsers))
             .user(user)
@@ -164,7 +155,6 @@ public class EventGeneratorService {
             .build();
         session = sessionRepository.save(session);
 
-        // Create event
         EventEntity event = EventEntity.builder()
             .session(session)
             .page(getRandomElement(pages))
@@ -175,7 +165,6 @@ public class EventGeneratorService {
             .items(new ArrayList<>())
             .build();
 
-        // Add items based on event type
         if (!eventType.equals("page_visit")) {
             List<ItemEntity> eventItems = getItemsForEventType(eventType, items);
             event.setItems(eventItems);
@@ -195,7 +184,7 @@ public class EventGeneratorService {
             }
         }
         
-        return "page_visit"; // Default fallback
+        return "page_visit";
     }
 
     private String getEventSubtype(String eventType) {
@@ -219,12 +208,10 @@ public class EventGeneratorService {
         switch (eventType) {
             case "view_item_list":
             case "sort":
-                // Return 3-7 random items
                 int listSize = (int) (Math.random() * 5) + 3;
                 return getRandomElements(allItems, listSize);
             case "select_item":
             case "element_interaction":
-                // Return 1 random item
                 return Collections.singletonList(getRandomElement(allItems));
             default:
                 return new ArrayList<>();
